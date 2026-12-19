@@ -1,0 +1,29 @@
+---
+identifier: "GHSA-wc4h-jrwv-c2rx"
+identifiers:
+- "GHSA-wc4h-jrwv-c2rx"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Directus' conceal fields are searchable if read permissions enabled"
+description: "A vulnerability allows authenticated users to search concealed/sensitive
+  fields when they have read permissions. While actual values remain masked (`****`),
+  successful matches can be detected through returned records, enabling enumeration
+  attacks on sensitive data."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.6.1"
+fixed_versions:
+- "12.6.1"
+affected_versions: "All versions before 12.6.1"
+not_impacted: "All versions starting from 12.6.1"
+solution: "Upgrade to version 12.6.1 or above."
+urls:
+- "https://github.com/advisories/GHSA-wc4h-jrwv-c2rx"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-wc4h-jrwv-c2rx"
+- "https://github.com/LaWebcapsule/d9/pull/425"
+- "https://github.com/LaWebcapsule/d9/commit/7e0403632d8c11d2d2bcba1b43aec432a6ed185d"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+uuid: "96f09b5e-607d-55c2-9793-eb3c861b00b6"
+cwe_ids:
+- "CWE-201"
+- "CWE-937"
+- "CWE-1035"

@@ -1,0 +1,40 @@
+---
+identifier: "GHSA-m4jg-6w3q-gm86"
+identifiers:
+- "GHSA-m4jg-6w3q-gm86"
+package_slug: "npm/network-ai"
+title: "Network AI: ApprovalInbox read endpoints expose queued action details despite
+  configured authentication"
+description: "The new `secret` / `checkAuth()` in v5.12.2 is sound, but it is wired
+  into only the two POST mutating routes\n(`/approve`, `/deny`). The advisory's Recommended
+  fix #1 (\"verify it … on the list/stats/SSE routes\") and #2 (\"Remove the hardcoded
+  `Access-Control-Allow-Origin: *`\") were not implemented, so an operator who follows
+  the new guidance and constructs `new ApprovalInbox({ secret })` still exposes, with
+  no authentication:\n\n- `GET /approvals/?status=all` and `GET /approvals/:id` —
+  full `ApprovalEntry.request`\ncontent (action, target shell-command string, file
+  paths, justification, riskLevel);\n- `GET /approvals/stats`; `GET /approvals/sse`
+  — a live stream of all of the above;\n- all of these carry the still-hardcoded `Access-Control-Allow-Origin:
+  *`, so any\nwebsite the operator visits can read them cross-origin.\n\nThis is the
+  same disclosure the original report flagged (\"Read pending requests →\ndisclosure
+  of queued action details: command strings, file paths, justifications\")."
+date: "2026-12-15"
+pubdate: "2026-12-15"
+affected_range: ">=5.12.2 <5.13.4"
+fixed_versions:
+- "5.13.4"
+affected_versions: "All versions starting from 5.12.2 before 5.13.4"
+not_impacted: "All versions before 5.12.2, all versions starting from 5.13.4"
+solution: "Upgrade to version 5.13.4 or above."
+urls:
+- "https://github.com/advisories/GHSA-m4jg-6w3q-gm86"
+- "https://github.com/Jovancoding/Network-AI/security/advisories/GHSA-m4jg-6w3q-gm86"
+- "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11"
+- "https://github.com/Jovancoding/Network-AI/releases/tag/v5.13.4"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+uuid: "1207c9e4-b6cc-5a57-87a4-1190cced7263"
+cwe_ids:
+- "CWE-352"
+- "CWE-862"
+- "CWE-937"
+- "CWE-1035"

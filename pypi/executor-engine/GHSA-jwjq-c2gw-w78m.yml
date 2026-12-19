@@ -1,0 +1,33 @@
+---
+identifier: "GHSA-jwjq-c2gw-w78m"
+identifiers:
+- "GHSA-jwjq-c2gw-w78m"
+package_slug: "pypi/executor-engine"
+title: "Malicious code in executor-engine (PyPI)"
+description: "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign.
+  On 2026-06-08, malicious phantom releases of executor-engine were published to PyPI
+  using stolen credentials. The package executes a bundled JavaScript payload (via
+  the Bun runtime) on import that harvests and exfiltrates credentials and attempts
+  self-propagation. This entry is a summary; behavior may not be fully\ncharacterized
+  here. See the linked references for detailed analysis and indicators of compromise."
+date: "2026-12-01"
+pubdate: "2026-12-01"
+affected_range: "==0.3.4||==0.3.5"
+fixed_versions: []
+affected_versions: "Version 0.3.4, version 0.3.5"
+not_impacted: ""
+solution: "Unfortunately, there is no solution available yet."
+urls:
+- "https://github.com/advisories/GHSA-jwjq-c2gw-w78m"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/executor-engine/PYSEC-2026-589.yaml"
+- "https://inspector.pypi.io/project/executor-engine/0.3.5/packages/e8/c5/ddb0a3baebdfd3a3a3e3f73dd1f851e94ee263a07720433adc68dc442058/executor_engine-0.3.5-py3-none-any.whl//executor_engine-setup.pth"
+- "https://www.endorlabs.com/learn/shai-hulud-hades-wave-hits-six-pypi-bioinformatics-packages"
+- "https://www.stepsecurity.io/blog/the-hades-campaign-pypi-packages"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+uuid: "eaf7ccd4-17c0-5623-88f6-7df65c2f2cf1"
+cwe_ids:
+- "CWE-506"
+- "CWE-509"
+- "CWE-937"
+- "CWE-1035"

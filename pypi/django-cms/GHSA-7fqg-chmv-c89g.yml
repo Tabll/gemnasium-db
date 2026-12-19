@@ -1,0 +1,51 @@
+---
+identifier: "GHSA-7fqg-chmv-c89g"
+identifiers:
+- "GHSA-7fqg-chmv-c89g"
+package_slug: "pypi/django-cms"
+title: "django CMS page creation can disclose cross-site or restricted page-type content"
+description: "With `CMS_PERMISSION=True`, the *Page type* field of the add-page form
+  accepts any page type in the database, on any site, including ones the requesting
+  user is not allowed to view. The chosen page type's placeholders, plugins and extensions
+  are copied into the new page, and the copy is created without the view restrictions
+  that protected the source. An authenticated delegated CMS editor who may add a page
+  anywhere can therefore read the content of a page type belonging to another site
+  or to a restricted branch.\n\nThis is the add-page counterpart of GHSA-6x92-6vx4-5fwr,
+  which added the source read check to the *Duplicate* path only.\n\n\n1. On site
+  A, give a staff editor the `add_page` model permission and an add/change CMS grant
+  on one page.\n2. Create a page type (set `is_page_type=True` on a page) either on
+  site B or restricted by a `can_view` `PagePermission` granted to a different user,
+  and place a distinct text marker in one of its placeholders.\n3. Confirm `user_can_view_page(editor,
+  page_type)` is `False`, or that the page type belongs to a site the editor has no
+  rights on.\n4. As the editor, POST to `/admin/cms/pagecontent/add/?parent_page=<page
+  the editor may add under>` with `source=<page-type id>`, plus `title`, `slug` and
+  `parent_page`.\n5. On vulnerable code the response is a 302, the new page contains
+  the marker copied from the page type, and the new page carries no view restriction.\n\nA
+  regular (non page-type) page submitted as `source` is correctly refused by the `is_page_type=True`
+  queryset filter; only page types are reachable."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: ">=5.0.0,<5.0.12||>=5.1.0-a.1,<5.1.3"
+fixed_versions:
+- "5.0.12"
+- "5.1.3"
+affected_versions: "All versions starting from 5.0.0 before 5.0.12, all versions starting
+  from 5.1.0-a.1 before 5.1.3"
+not_impacted: "All versions before 5.0.0, all versions starting from 5.0.12 before
+  5.1.0-a.1, all versions starting from 5.1.3"
+solution: "Upgrade to versions 5.0.12, 5.1.3 or above."
+urls:
+- "https://github.com/advisories/GHSA-7fqg-chmv-c89g"
+- "https://github.com/django-cms/django-cms/security/advisories/GHSA-7fqg-chmv-c89g"
+- "https://github.com/django-cms/django-cms/commit/39699ff18abf392222fd62c7f1acdff219ec0cb9"
+- "https://github.com/django-cms/django-cms/commit/d9bdb7ef883b639eb86ac6685d422e9e5ea760d9"
+- "https://github.com/django-cms/django-cms/commit/ebfa15e141e9b75b05614349a3d09e490c4b2981"
+- "https://github.com/django-cms/django-cms/releases/tag/5.0.12"
+- "https://github.com/django-cms/django-cms/releases/tag/5.1.3"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N"
+uuid: "d88bfa0d-b8ad-5434-a4dc-7859ff6997a0"
+cwe_ids:
+- "CWE-200"
+- "CWE-863"
+- "CWE-937"
+- "CWE-1035"

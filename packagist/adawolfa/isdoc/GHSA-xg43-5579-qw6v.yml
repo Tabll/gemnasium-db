@@ -19,24 +19,27 @@ description: "`adawolfa/isdoc` reads ISDOC invoices from ISDOCX (ZIP) archives a
   must be induced to process a malicious file). When that happens the process can
   be driven to exhaust memory or disk, causing denial of service. There is **no confidentiality
   or integrity impact** — availability only."
-date: "2026-07-15"
+date: "2026-12-14"
 pubdate: "2026-07-15"
-affected_range: "<1.4.3||>=1.5.0 <1.5.1||>=1.6.0 <1.6.1"
+affected_range: "<1.3.7||>=1.4.0 <1.4.3||>=1.5.0 <1.5.1||>=1.6.0 <1.6.1"
 fixed_versions:
+- "1.3.7"
 - "1.4.3"
 - "1.5.1"
 - "1.6.1"
-affected_versions: "All versions before 1.4.3, all versions starting from 1.5.0 before
-  1.5.1, all versions starting from 1.6.0 before 1.6.1"
-not_impacted: "All versions starting
+affected_versions: "All versions before 1.3.7, all versions starting from 1.4.0 before
+  1.4.3, all versions starting from 1.5.0 before 1.5.1, all versions starting from
+  1.6.0 before 1.6.1"
+not_impacted: "All versions starting from 1.3.7 before 1.4.0, all versions starting
   from 1.4.3 before 1.5.0, all versions starting from 1.5.1 before 1.6.0, all versions
   starting from 1.6.1"
-solution: "Upgrade to versions 1.4.3, 1.5.1, 1.6.1 or above."
+solution: "Upgrade to versions 1.3.7, 1.4.3, 1.5.1, 1.6.1 or above."
 urls:
 - "https://github.com/advisories/GHSA-xg43-5579-qw6v"
 - "https://github.com/adawolfa/isdoc/security/advisories/GHSA-xg43-5579-qw6v"
 - "https://github.com/adawolfa/isdoc/commit/02a10123a3d5fd92950b8e4952959317c0a18952"
 - "https://github.com/adawolfa/isdoc/commit/935fb2aa41ceddfcf43174a61a36ec620611a105"
+- "https://github.com/adawolfa/isdoc/commit/ce0831bd3aba81c445142353ff0e7a85ba21f369"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
 uuid: "3cbb7b42-8a62-4bad-9745-034a2ada78bc"
 cwe_ids:

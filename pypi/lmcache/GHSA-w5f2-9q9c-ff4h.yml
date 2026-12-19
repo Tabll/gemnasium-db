@@ -8,7 +8,7 @@ title: "LMCache: Remote code execution via unsafe deserialization in multiproces
   mode transport"
 description: "LMCache is vulnerable to Unauthenticated Remote Code Execution via Pickle
   Deserialization on the Multiprocess ZMQ Transport"
-date: "2026-11-10"
+date: "2026-12-04"
 pubdate: "2026-10-16"
 affected_range: ">=0.3.9,<0.5.6"
 fixed_versions:

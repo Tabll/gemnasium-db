@@ -1,0 +1,30 @@
+---
+identifier: "GHSA-f35j-rhxv-rf2j"
+identifiers:
+- "GHSA-f35j-rhxv-rf2j"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9 exposes query-string access tokens in raw logs"
+description: "An access token in the query string is not redacted and is potentially
+  exposed in system logs which may be persisted."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.0.22"
+fixed_versions:
+- "12.0.22"
+affected_versions: "All versions before 12.0.22"
+not_impacted: "All versions starting from 12.0.22"
+solution: "Upgrade to version 12.0.22 or above."
+urls:
+- "https://github.com/advisories/GHSA-f35j-rhxv-rf2j"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-f35j-rhxv-rf2j"
+- "https://github.com/LaWebcapsule/d9/pull/444"
+- "https://github.com/LaWebcapsule/d9/commit/d492d37fa9d0ba2c5dcda9b8d4c42a3a82b13d78"
+- "https://github.com/directus/directus/commit/2e893f9c576d5a02506272fe2c0bcc12e6c58768"
+- "https://github.com/LaWebcapsule/d9/releases/tag/v12.0.22"
+- "https://github.com/advisories/GHSA-vw58-ph65-6rxp"
+cvss_v3: "CVSS:3.1/AV:L/AC:L/PR:H/UI:R/S:U/C:H/I:H/A:N"
+uuid: "84e2dccf-25f1-5314-a7b5-40094452e276"
+cwe_ids:
+- "CWE-532"
+- "CWE-937"
+- "CWE-1035"

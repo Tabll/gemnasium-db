@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-gmj2-gq3j-vqmj"
+identifiers:
+- "GHSA-gmj2-gq3j-vqmj"
+package_slug: "swift/github.com/sparkle-project/Sparkle"
+title: "Sparkle binary-diff symlink overwrite bypasses prior delta archive path protection"
+description: "The CVE-2026-47121 fix walks intermediate path components but deliberately
+  excludes the final one, which is safe for every delta sink that removes the item
+  first except the binary-diff command, where a symlink-following writability check
+  suppresses the defensive removal and bspatch then truncates the target outside the
+  destination tree."
+date: "2026-12-12"
+pubdate: "2026-12-12"
+affected_range: "<2.9.5"
+fixed_versions:
+- "2.9.5"
+affected_versions: "All versions before 2.9.5"
+not_impacted: "All versions starting from 2.9.5"
+solution: "Upgrade to version 2.9.5 or above."
+urls:
+- "https://github.com/advisories/GHSA-gmj2-gq3j-vqmj"
+- "https://github.com/sparkle-project/Sparkle/security/advisories/GHSA-gmj2-gq3j-vqmj"
+- "https://github.com/sparkle-project/Sparkle/pull/2891"
+- "https://github.com/sparkle-project/Sparkle/commit/77669eabe8c306c520f1e1119dd58fb92544d647"
+- "https://github.com/sparkle-project/Sparkle/releases/tag/2.9.5"
+cvss_v3: "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:H"
+uuid: "bda9be98-ad6a-5664-9b63-67b0a7a4cf24"
+cwe_ids:
+- "CWE-22"
+- "CWE-59"
+- "CWE-937"
+- "CWE-1035"

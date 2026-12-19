@@ -1,6 +1,7 @@
 ---
 identifier: "GHSA-8q49-2h5h-434x"
 identifiers:
+- "CVE-2026-67533"
 - "GHSA-8q49-2h5h-434x"
 package_slug: "npm/@frontmcp/adapters"
 title: "FrontMCP: Server-Side Request Forgery (SSRF) in the OpenAPI adapter spec-change
@@ -13,7 +14,7 @@ description: "The OpenAPI adapter's spec-change **poller** (`OpenApiSpecPoller`)
   the initial\nload but **not** the recurring poll of the same URL. When polling is
   enabled against\nan untrusted or attacker-influenceable spec URL, this is an unguarded
   SSRF vector."
-date: "2026-07-24"
+date: "2026-12-07"
 pubdate: "2026-07-24"
 affected_range: "<1.5.6"
 fixed_versions:
@@ -22,6 +23,7 @@ affected_versions: "All versions before 1.5.6"
 not_impacted: "All versions starting from 1.5.6"
 solution: "Upgrade to version 1.5.6 or above."
 urls:
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-67533"
 - "https://github.com/advisories/GHSA-8q49-2h5h-434x"
 - "https://github.com/agentfront/frontmcp/security/advisories/GHSA-8q49-2h5h-434x"
 - "https://github.com/agentfront/frontmcp/pull/510"

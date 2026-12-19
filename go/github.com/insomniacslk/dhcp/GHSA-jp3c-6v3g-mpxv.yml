@@ -1,0 +1,34 @@
+---
+identifier: "GHSA-jp3c-6v3g-mpxv"
+identifiers:
+- "GHSA-jp3c-6v3g-mpxv"
+package_slug: "go/github.com/insomniacslk/dhcp"
+title: "github.com/insomniacslk/dhcp permits denial of service through a malformed
+  IPv4 payload length"
+description: "In github.com/insomniacslk/dhcp/dhcpv4/nclient4, BroadcastRawUDPConn.ReadFrom
+  does not validate that the IPv4 payload length is sufficient to hold a UDP header
+  before calculating the DHCP payload length. A frame with an IPv4 total-length field
+  specifying fewer than eight payload bytes results in a negative DHCP length, causing
+  a panic in buf.Consume due to a negative slice bound."
+date: "2026-11-24"
+pubdate: "2026-11-24"
+affected_range: ">=0.0.0-20190522091526-5dce45b2b680 <0.0.0-20260719225207-c76316d4aa82"
+fixed_versions:
+- "0.0.0-20260719225207-c76316d4aa82"
+affected_versions: "All versions starting from 0.0.0-20190522091526-5dce45b2b680 before
+  0.0.0-20260719225207-c76316d4aa82"
+not_impacted: "All versions before 0.0.0-20190522091526-5dce45b2b680, all versions
+  starting from 0.0.0-20260719225207-c76316d4aa82"
+solution: "Upgrade to version 0.0.0-20260719225207-c76316d4aa82 or above."
+urls:
+- "https://github.com/advisories/GHSA-jp3c-6v3g-mpxv"
+- "https://github.com/insomniacslk/dhcp/pull/583"
+- "https://github.com/insomniacslk/dhcp/commit/c76316d4aa825673b208730779843d0711021e81"
+- "https://pkg.go.dev/vuln/GO-2026-6237"
+cvss_v3: "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+cvss_v4: "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+uuid: "da343e82-7188-57e4-9a22-cd00a24356a5"
+cwe_ids:
+- "CWE-937"
+- "CWE-1035"
+- "CWE-1284"

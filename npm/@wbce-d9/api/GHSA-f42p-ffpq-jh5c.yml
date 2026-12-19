@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-f42p-ffpq-jh5c"
+identifiers:
+- "GHSA-f42p-ffpq-jh5c"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: `isRedirectAllowedOnLogin` bypass caused when backslash-prefixed targets
+  are treated as relative; port is ignored in the PUBLIC_URL check"
+description: "The central login redirect validator only rejects targets starting with
+  `//`. Targets using a backslash (`/\\evil.example`, `\\/evil.example`) are neither
+  parseable as a URL nor start with `//`, so they are accepted as relative. Browsers
+  normalize backslashes to slashes for special schemes, turning such a `Location`
+  into a protocol-relative authority, i.e. an open redirect. Additionally the PUBLIC_URL
+  comparison ignores the port. This validator is the only redirect guard on the SSO
+  start routes, so the bypass propagates to them."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.5.11"
+fixed_versions:
+- "12.5.11"
+affected_versions: "All versions before 12.5.11"
+not_impacted: "All versions starting from 12.5.11"
+solution: "Upgrade to version 12.5.11 or above."
+urls:
+- "https://github.com/advisories/GHSA-f42p-ffpq-jh5c"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-f42p-ffpq-jh5c"
+- "https://github.com/LaWebcapsule/d9/commit/e0655b1bf7b332620e22022d116deff1b163977b"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N"
+uuid: "89c444dc-7e08-5e9a-ae79-281465fe1cdd"
+cwe_ids:
+- "CWE-601"
+- "CWE-937"
+- "CWE-1035"

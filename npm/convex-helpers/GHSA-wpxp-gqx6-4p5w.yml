@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-wpxp-gqx6-4p5w"
+identifiers:
+- "GHSA-wpxp-gqx6-4p5w"
+package_slug: "npm/convex-helpers"
+title: "convex-helpers: Default-deny RLS bypass via ID-only database calls"
+description: "When row-level security (RLS) from `convex-helpers/server/rowLevelSecurity`
+  was configured with `{ defaultPolicy: \"deny\" }`, the default-deny policy was not
+  applied to `db.get(id)` calls that omit the table name when the document belongs
+  to a table with no entry in the rules object. The wrapped reader returned the document
+  instead of `null`, and the wrapped writer let `db.patch(id, …)`, `db.replace(id,
+  …)` and `db.delete(id)` proceed on that document."
+date: "2026-12-12"
+pubdate: "2026-12-12"
+affected_range: ">=0.1.104 <0.1.132"
+fixed_versions:
+- "0.1.132"
+affected_versions: "All versions starting from 0.1.104 before 0.1.132"
+not_impacted: "All versions before 0.1.104, all versions starting from 0.1.132"
+solution: "Upgrade to version 0.1.132 or above."
+urls:
+- "https://github.com/advisories/GHSA-wpxp-gqx6-4p5w"
+- "https://github.com/convex/convex-helpers/security/advisories/GHSA-wpxp-gqx6-4p5w"
+- "https://github.com/convex/convex-helpers/pull/1054"
+- "https://github.com/convex/convex-helpers/commit/d036c7e4c643e00b8adf65cf7c5e7b56802667df"
+- "https://github.com/convex/convex-helpers/tree/npm/0.1.132"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:N"
+uuid: "f587f217-b396-576f-998f-58b5243c12cf"
+cwe_ids:
+- "CWE-862"
+- "CWE-937"
+- "CWE-1035"

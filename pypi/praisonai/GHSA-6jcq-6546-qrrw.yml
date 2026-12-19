@@ -15,7 +15,7 @@ description: "`praisonai.sandbox.SandlockSandbox` is documented and implemented 
   the same high-level native policy object but does not enforce the native filesystem
   or network boundary during code execution. A sandboxed payload can read files outside
   the configured allowed path and open network connections despite `network=False`."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=4.5.110,<4.6.61"
 fixed_versions:
@@ -27,6 +27,8 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-57144"
 - "https://github.com/advisories/GHSA-6jcq-6546-qrrw"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-6jcq-6546-qrrw"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3504.yaml"
+- "https://pypi.org/project/praisonai"
 cvss_v3: "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
 uuid: "c295b40f-4523-4192-a1f6-0be3c8a1c1ed"
 cwe_ids:

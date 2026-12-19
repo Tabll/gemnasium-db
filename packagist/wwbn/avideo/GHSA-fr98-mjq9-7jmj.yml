@@ -1,0 +1,39 @@
+---
+identifier: "GHSA-fr98-mjq9-7jmj"
+identifiers:
+- "GHSA-fr98-mjq9-7jmj"
+package_slug: "packagist/wwbn/avideo"
+title: "AVideo: SSRF in encoder URL fetch after incomplete fix"
+description: "AVideo's encoder download-by-URL flow was hardened for SSRF (CVE-2026-27732
+  -> CVE-2026-39370) by adding an\nunconditional `isSSRFSafeURL()` check and a DNS-pinned,
+  per-redirect-validated fetch (`ssrfPinnedFetchToFile`).\nHowever, a fallback added
+  in the same hardening retries the fetch **without the DNS pin** when the pinned
+  attempt\nfails. The unpinned call routes into `ssrfPinnedFetchToFile`'s \"same-origin/loopback\"
+  fast path, which sets\n`CURLOPT_FOLLOWLOCATION = true` and performs **no SSRF re-validation
+  and no IP pinning**. An authenticated\nattacker can therefore force an SSRF: supply
+  `downloadURL=http://attacker/x.mp4`, have the attacker server return\na `302` to
+  an internal address (failing the pinned attempt), and the unpinned retry follows
+  the redirect to the\ninternal target. Present in the latest master."
+date: "2026-12-17"
+pubdate: "2026-12-17"
+affected_range: "<29.1.0"
+fixed_versions:
+- "29.1.0"
+affected_versions: "All versions before 29.1.0"
+not_impacted: "All versions starting from 29.1.0"
+solution: "Upgrade to version 29.1.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-fr98-mjq9-7jmj"
+- "https://github.com/WWBN/AVideo/security/advisories/GHSA-cmcr-q4jf-p6q9"
+- "https://github.com/WWBN/AVideo/security/advisories/GHSA-fr98-mjq9-7jmj"
+- "https://github.com/WWBN/AVideo/commit/0dbadbcaaa1b415c7db078a72dc4b26d9fac0485"
+- "https://github.com/WWBN/AVideo/commit/22dfa808d837a545f4e2fd745b31fa78e4ccd58a"
+- "https://github.com/WWBN/AVideo/commit/3d681ce322d4c522dbc073718087987f014576f9"
+- "https://github.com/WWBN/AVideo/commit/5d074825ae410bef426de67cdb0d9409a0ccfc72"
+- "https://github.com/WWBN/AVideo/commit/d67d956b28f0c5f1bdf5ddce49bb07d6a6cfeb9c"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
+uuid: "69edd4a4-d0bf-59a4-9a3b-e299f581a0f4"
+cwe_ids:
+- "CWE-918"
+- "CWE-937"
+- "CWE-1035"

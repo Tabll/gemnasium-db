@@ -1,0 +1,35 @@
+---
+identifier: "GHSA-mf59-3w52-vvfv"
+identifiers:
+- "GHSA-mf59-3w52-vvfv"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9: Mail Service template name is not confined to the templates directory
+  (path traversal / out-of-root template render)"
+description: "The Mail Service's renderTemplate resolves a user-influenced template
+  name with path.resolve/path.join and never checks the result stays inside the templates
+  directory, so a ../ value or an absolute path renders a .liquid file outside the
+  templates root into the email body. The template value is controlled by any user
+  who can configure a Flow \"Send Email\" operation. Broken containment confirmed
+  dynamically on an isolated local d9 v12.0.27 (127.0.0.1 only). Honest scope: full
+  host-file disclosure is not possible, as only files ending in `.liquid` can be rendered
+  from outside the templates root, so this is primarily a defense-in-depth gap. Corresponds
+  to upstream Directus advisory GHSA-5h38-6755-g83w."
+date: "2026-12-12"
+pubdate: "2026-12-12"
+affected_range: "<12.0.30"
+fixed_versions:
+- "12.0.30"
+affected_versions: "All versions before 12.0.30"
+not_impacted: "All versions starting from 12.0.30"
+solution: "Upgrade to version 12.0.30 or above."
+urls:
+- "https://github.com/advisories/GHSA-mf59-3w52-vvfv"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-mf59-3w52-vvfv"
+- "https://github.com/LaWebcapsule/d9/pull/540"
+- "https://github.com/LaWebcapsule/d9/commit/b410b6fbe8348d9134a10dd93e74306e541e0026"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+uuid: "7808e58b-230b-5bc0-940b-6197b8da8450"
+cwe_ids:
+- "CWE-22"
+- "CWE-937"
+- "CWE-1035"

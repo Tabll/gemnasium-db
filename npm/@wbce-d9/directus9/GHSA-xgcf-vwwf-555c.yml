@@ -1,0 +1,30 @@
+---
+identifier: "GHSA-xgcf-vwwf-555c"
+identifiers:
+- "GHSA-xgcf-vwwf-555c"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9: Directus GraphQL Field Duplication Denial of Service"
+description: "A denial of service (DoS) attack by field duplication in GraphQL is
+  a type of attack where an attacker exploits the flexibility of GraphQL to overwhelm
+  a server by requesting the same field multiple times in a single query. This can
+  cause the server to perform redundant computations and consume excessive resources,
+  leading to a denial of service for legitimate users."
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: "<12.0.29"
+fixed_versions:
+- "12.0.29"
+affected_versions: "All versions before 12.0.29"
+not_impacted: "All versions starting from 12.0.29"
+solution: "Upgrade to version 12.0.29 or above."
+urls:
+- "https://github.com/advisories/GHSA-xgcf-vwwf-555c"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-xgcf-vwwf-555c"
+- "https://github.com/LaWebcapsule/d9/pull/528"
+- "https://github.com/LaWebcapsule/d9/commit/23aa12647137e25e52842eedf5ce2c503186bd49"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+uuid: "d275379e-d258-548e-9dfb-b5f36961120c"
+cwe_ids:
+- "CWE-400"
+- "CWE-937"
+- "CWE-1035"

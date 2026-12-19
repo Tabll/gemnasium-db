@@ -1,0 +1,36 @@
+---
+identifier: "GHSA-vwcw-r26r-22cc"
+identifiers:
+- "CVE-2026-149038"
+- "GHSA-vwcw-r26r-22cc"
+package_slug: "pypi/django-cms"
+title: "Delegated django CMS administrators can take over superuser accounts"
+description: "When the CMS permission system is enabled (`CMS_PERMISSION = True`),
+  a staff user who has been delegated user management rights can change the password
+  of a **superuser** account through the \"Users (page)\" admin, and then log in as
+  that superuser. This converts a scoped, delegated administrator into a full site
+  administrator."
+date: "2026-12-11"
+pubdate: "2026-12-09"
+affected_range: ">=3.0.0,<5.0.10||>=5.1.0,<5.1.1"
+fixed_versions:
+- "5.0.10"
+- "5.1.1"
+affected_versions: "All versions starting from 3.0.0 before 5.0.10, all versions starting
+  from 5.1.0 before 5.1.1"
+not_impacted: "All versions before 3.0.0, all versions starting from 5.0.10 before
+  5.1.0, all versions starting from 5.1.1"
+solution: "Upgrade to versions 5.0.10, 5.1.1 or above."
+urls:
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-149038"
+- "https://github.com/advisories/GHSA-vwcw-r26r-22cc"
+- "https://github.com/django-cms/django-cms/security/advisories/GHSA-vwcw-r26r-22cc"
+- "https://github.com/django-cms/django-cms/commit/be0baa565572d82ca1290b22bb3ad5eb8129a347"
+- "https://github.com/django-cms/django-cms/releases/tag/5.0.10"
+- "https://github.com/django-cms/django-cms/releases/tag/5.1.1"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+uuid: "a74053f6-83b0-53ef-a46d-00409fcf902b"
+cwe_ids:
+- "CWE-269"
+- "CWE-937"
+- "CWE-1035"

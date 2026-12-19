@@ -1,0 +1,33 @@
+---
+identifier: "GHSA-8882-8vh7-g5jc"
+identifiers:
+- "GHSA-8882-8vh7-g5jc"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Public registration sends the verification email to the submitted address
+  instead of the matched account"
+description: "Public registration resolves existing accounts with a case-normalized
+  email comparison, but it builds the email verification token and selects the email
+  recipient from the address exactly as submitted in the request. On MySQL and MariaDB,
+  whose default collations are accent insensitive, an accented variant of an existing
+  address matches that account's row while the verification link is delivered to the
+  mailbox of the submitted variant. This separates the account that gets verified
+  from the address that receives the verification link."
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: "<12.9.2"
+fixed_versions:
+- "12.9.2"
+affected_versions: "All versions before 12.9.2"
+not_impacted: "All versions starting from 12.9.2"
+solution: "Upgrade to version 12.9.2 or above."
+urls:
+- "https://github.com/advisories/GHSA-8882-8vh7-g5jc"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-8882-8vh7-g5jc"
+- "https://github.com/LaWebcapsule/d9/pull/533"
+- "https://github.com/LaWebcapsule/d9/commit/221750104acb8a4a2fcd265a13271031f0d7a50a"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+uuid: "4f510f33-d529-5b7d-b971-ea87e0ebcc34"
+cwe_ids:
+- "CWE-706"
+- "CWE-937"
+- "CWE-1035"

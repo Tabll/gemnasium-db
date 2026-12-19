@@ -1,0 +1,29 @@
+---
+identifier: "GHSA-r4h7-v3cc-86rw"
+identifiers:
+- "GHSA-r4h7-v3cc-86rw"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Directus is vulnerable to sensitive data exposure as user data is not
+  being redacted when logged"
+description: "When using Directus Flows to handle CRUD events for users it is possible
+  to log the incoming data to console using the \"Log to Console\" operation and a
+  template string."
+date: "2026-12-09"
+pubdate: "2026-12-09"
+affected_range: "<12.7.0"
+fixed_versions:
+- "12.7.0"
+affected_versions: "All versions before 12.7.0"
+not_impacted: "All versions starting from 12.7.0"
+solution: "Upgrade to version 12.7.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-r4h7-v3cc-86rw"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-r4h7-v3cc-86rw"
+- "https://github.com/LaWebcapsule/d9/pull/438"
+- "https://github.com/LaWebcapsule/d9/commit/16aa3cb19341edf981582527a2ea13d3ed54b76c"
+cvss_v3: "CVSS:3.1/AV:L/AC:L/PR:H/UI:R/S:U/C:H/I:N/A:N"
+uuid: "3bb79e12-9e8a-5bea-aed5-3006a705277a"
+cwe_ids:
+- "CWE-532"
+- "CWE-937"
+- "CWE-1035"

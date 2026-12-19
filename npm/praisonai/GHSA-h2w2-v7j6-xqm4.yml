@@ -16,7 +16,7 @@ description: "The published npm package `praisonai` exports `createAgentLoop()`,
   mock AI SDK modules, no live model call, no API key, and no network target. The
   tool increments an in-memory counter rather than touching the filesystem or executing
   commands."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=1.4.0 <1.7.2"
 fixed_versions:
@@ -28,6 +28,9 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-57137"
 - "https://github.com/advisories/GHSA-h2w2-v7j6-xqm4"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-h2w2-v7j6-xqm4"
+- "https://github.com/MervinPraison/PraisonAI/commit/6b4b59fbe71a74983626c7a0cf7e10c47cd004f9"
+- "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.62"
+- "https://nvd.nist.gov/vuln/detail/cve-2026-57137"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
 uuid: "6af53adc-6122-40b8-8c9f-eb55fd40b4f4"
 cwe_ids:

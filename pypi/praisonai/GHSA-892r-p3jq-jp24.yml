@@ -16,7 +16,7 @@ description: "PraisonAI's `AgentOS` FastAPI deployment surface remains unauthent
   than passive metadata disclosure. In any deployment where\nAgentOS wraps agents
   with tools, private context, memory, API integrations, or\ncost-bearing model calls,
   an unauthenticated reachable client can drive those\nagents."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=4.2.1,<4.6.59"
 fixed_versions:
@@ -28,6 +28,8 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-57116"
 - "https://github.com/advisories/GHSA-892r-p3jq-jp24"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-892r-p3jq-jp24"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3507.yaml"
+- "https://pypi.org/project/praisonai"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
 uuid: "9a51467b-5dbd-46c2-a216-d55ce30fdb7f"
 cwe_ids:

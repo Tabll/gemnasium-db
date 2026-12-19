@@ -16,7 +16,7 @@ description: "PraisonAI's Slack bot applies its configured `allowed_users`,\n`al
   as a distinct event type rather than a `message.*` event, so\ndeployments subscribed
   to app mentions can route unauthorized sender input\naround the guarded message
   path."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=3.11.0,<4.6.59"
 fixed_versions:
@@ -28,6 +28,8 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-56835"
 - "https://github.com/advisories/GHSA-qvpf-j64c-jmhr"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-qvpf-j64c-jmhr"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3518.yaml"
+- "https://pypi.org/project/praisonai"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L"
 uuid: "8e6e265c-72ef-48b9-9c53-349859ac7cbd"
 cwe_ids:

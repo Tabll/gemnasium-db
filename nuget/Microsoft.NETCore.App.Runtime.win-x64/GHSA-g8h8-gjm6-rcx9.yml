@@ -1,0 +1,37 @@
+---
+identifier: "GHSA-g8h8-gjm6-rcx9"
+identifiers:
+- "GHSA-g8h8-gjm6-rcx9"
+package_slug: "nuget/Microsoft.NETCore.App.Runtime.win-x64"
+title: "Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution
+  Vulnerability"
+description: "Microsoft is releasing this security advisory to provide information
+  about a vulnerability in .NET. This advisory provides guidance on updating affected
+  applications and components.\n\nA vulnerability in MsQuic receive-path reference
+  handling during path updates affects .NET QUIC support on Windows."
+date: "2026-12-12"
+pubdate: "2026-12-12"
+affected_range: "[10.0.0,10.0.16),[11.0.0,11.0.1)"
+fixed_versions:
+- "10.0.16"
+- "11.0.1"
+affected_versions: "All versions starting from 10.0.0 before 10.0.16, all versions
+  starting from 11.0.0 before 11.0.1"
+not_impacted: "All versions before 10.0.0, all versions starting from 10.0.16 before
+  11.0.0, all versions starting from 11.0.1"
+solution: "Upgrade to versions 10.0.16, 11.0.1 or above."
+urls:
+- "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9"
+- "https://github.com/dotnet/runtime/security/advisories/GHSA-g8h8-gjm6-rcx9"
+- "https://github.com/microsoft/msquic/security/advisories/GHSA-cq3q-3qc2-2cpx"
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-139922"
+- "https://github.com/dotnet/announcements/issues/536"
+- "https://github.com/dotnet/runtime/tree/v10.0.16"
+- "https://github.com/dotnet/runtime/tree/v11.0.1"
+- "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139922"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+uuid: "75571609-2cf2-55f0-8368-19891696ac32"
+cwe_ids:
+- "CWE-416"
+- "CWE-937"
+- "CWE-1035"

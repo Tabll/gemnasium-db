@@ -14,18 +14,20 @@ description: "The `@typespec/openapi3` emitter retains the value of a `@versione
   file outside the configured output tree, subject to the compiler process's filesystem
   permissions. No executable TypeSpec extension or attacker-controlled JavaScript
   is required."
-date: "2026-09-08"
+date: "2026-12-01"
 pubdate: "2026-09-08"
-affected_range: "<=1.15.0"
-fixed_versions: []
-affected_versions: "All versions up to 1.15.0"
-not_impacted: ""
-solution: "Unfortunately, there is no solution available yet."
+affected_range: "<1.16.0"
+fixed_versions:
+- "1.16.0"
+affected_versions: "All versions before 1.16.0"
+not_impacted: "All versions starting from 1.16.0"
+solution: "Upgrade to version 1.16.0 or above."
 urls:
 - "https://github.com/advisories/GHSA-2q42-4q24-7rgv"
 - "https://github.com/microsoft/typespec/security/advisories/GHSA-2q42-4q24-7rgv"
 - "https://github.com/microsoft/typespec/pull/11777"
 - "https://github.com/microsoft/typespec/commit/e0f67bdf3c5a0875dfa98b475648af37caac71a6"
+- "https://github.com/microsoft/typespec/releases/tag/typespec-stable@1.16.0"
 cvss_v3: "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
 uuid: "853c20ce-ec74-4944-806c-e91a849ec678"
 cwe_ids:

@@ -1,0 +1,37 @@
+---
+identifier: "GHSA-hmvv-g278-4x95"
+identifiers:
+- "GHSA-hmvv-g278-4x95"
+package_slug: "npm/@convex-dev/auth"
+title: "Convex-dev/auth: Account takeover via verification-code brute force"
+description: "**We strongly recommend updating to `@convex-dev/auth@0.0.98` or later.**\n\n`@convex-dev/auth`
+  from 0.0.25 up to 0.0.96 contains an authentication weakness in email and phone
+  verification codes. In affected configurations, an unauthenticated attacker can
+  sign in as another user of the application by performing a brute-force attack.\n\nApplications
+  that use email or phone verification codes in any form (OTP sign-in, email verification,
+  or password reset) should update. Not every configuration is exploitable, but the
+  distinction depends on implementation details that we will publish with the full
+  advisory, so we recommend that all users update rather than assess their configuration.\n\nFull
+  details and a proof of concept will be published 30 days after this advisory."
+date: "2026-12-12"
+pubdate: "2026-12-12"
+affected_range: ">=0.0.25 <0.0.98"
+fixed_versions:
+- "0.0.98"
+affected_versions: "All versions starting from 0.0.25 before 0.0.98"
+not_impacted: "All versions before 0.0.25, all versions starting from 0.0.98"
+solution: "Upgrade to version 0.0.98 or above."
+urls:
+- "https://github.com/advisories/GHSA-hmvv-g278-4x95"
+- "https://github.com/convex/convex-auth/security/advisories/GHSA-hmvv-g278-4x95"
+- "https://github.com/convex/convex-auth/commit/5a14a6df2ef68bf6eead2a00d1df76c957af13ad"
+- "https://github.com/convex/convex-auth/commit/9c8ffa9549c8678f73b4a1da6b48a4d8cf713fa8"
+- "https://github.com/convex/convex-auth/tree/v0.0.98"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N"
+uuid: "b2f61cf7-f5f3-53b8-a4b5-e3ea08f9cabe"
+cwe_ids:
+- "CWE-287"
+- "CWE-307"
+- "CWE-937"
+- "CWE-1035"

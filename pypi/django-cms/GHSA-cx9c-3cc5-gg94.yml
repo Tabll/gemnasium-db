@@ -1,0 +1,40 @@
+---
+identifier: "GHSA-cx9c-3cc5-gg94"
+identifiers:
+- "GHSA-cx9c-3cc5-gg94"
+package_slug: "pypi/django-cms"
+title: "django-cms privilege escalation via global page permissions"
+description: "On installations running with `CMS_PERMISSION = True`, a non-superuser
+  delegate whose\nonly elevated right is `can_change_permissions` can use the *Page
+  global permissions*\nadmin to grant themselves — or any other account — page rights
+  they do not hold,\nincluding `can_publish`, `can_delete`, `can_change_advanced_settings`
+  and\n`can_move_page`, site-wide.\n\nThis breaks the invariant documented in `docs/explanation/permissions.rst`,
+  that\ndelegated administrators \"cannot hand out rights they do not have.\""
+date: "2026-12-09"
+pubdate: "2026-12-09"
+affected_range: "<5.0.12||>=5.1.0,<5.1.3"
+fixed_versions:
+- "5.0.12"
+- "5.1.3"
+affected_versions: "All versions before 5.0.12, all versions starting from 5.1.0 before
+  5.1.3"
+not_impacted: "All versions starting from 5.0.12 before 5.1.0, all versions starting
+  from 5.1.3"
+solution: "Upgrade to versions 5.0.12, 5.1.3 or above."
+urls:
+- "https://github.com/advisories/GHSA-cx9c-3cc5-gg94"
+- "https://github.com/django-cms/django-cms/security/advisories/GHSA-cx9c-3cc5-gg94"
+- "https://github.com/django-cms/django-cms/pull/8874"
+- "https://github.com/django-cms/django-cms/pull/8877"
+- "https://github.com/django-cms/django-cms/pull/8878"
+- "https://github.com/django-cms/django-cms/commit/2309c59408239bb078ecd8ecf6786ee5eb245019"
+- "https://github.com/django-cms/django-cms/commit/560c2dac6be72979a9c58085576b5a1c03271faa"
+- "https://github.com/django-cms/django-cms/releases/tag/5.0.12"
+- "https://github.com/django-cms/django-cms/releases/tag/5.1.3"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:H/A:L"
+uuid: "16db7bc0-850c-5b51-9688-d35740814d47"
+cwe_ids:
+- "CWE-266"
+- "CWE-269"
+- "CWE-937"
+- "CWE-1035"

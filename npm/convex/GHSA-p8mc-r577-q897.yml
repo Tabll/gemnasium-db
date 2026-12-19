@@ -1,0 +1,34 @@
+---
+identifier: "GHSA-p8mc-r577-q897"
+identifiers:
+- "GHSA-p8mc-r577-q897"
+package_slug: "npm/convex"
+title: "convex: Cross-origin exposure of anonymous deployment keys enables local code
+  execution"
+description: "**Fix: update to `convex@1.48.0` or later and restart `npx convex dev`.**\n\nFrom
+  `convex` 1.22.0 to 1.40.0, `npx convex dev` in anonymous mode (including [agent
+  mode](https://docs.convex.dev/cli/agent-mode)) started a local HTTP server that
+  returned the URL and admin key of every anonymous deployment, with `Access-Control-Allow-Origin:
+  *`. Any website visited while it ran could read the admin keys with a single `fetch`,
+  deploy code to the local deployment, and run that code on the developer's computer.\n\nConvex
+  cloud deployments and self-hosted deployments are not affected."
+date: "2026-12-12"
+pubdate: "2026-12-12"
+affected_range: ">=1.22.0 <1.41.0"
+fixed_versions:
+- "1.41.0"
+affected_versions: "All versions starting from 1.22.0 before 1.41.0"
+not_impacted: "All versions before 1.22.0, all versions starting from 1.41.0"
+solution: "Upgrade to version 1.41.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-p8mc-r577-q897"
+- "https://github.com/convex/convex-backend/security/advisories/GHSA-p8mc-r577-q897"
+- "https://github.com/convex/convex-backend/security/advisories/GHSA-qw8j-4xj7-6f28"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+uuid: "99c9f10e-d324-5cc5-89d5-e6920264825d"
+cwe_ids:
+- "CWE-522"
+- "CWE-937"
+- "CWE-942"
+- "CWE-1035"

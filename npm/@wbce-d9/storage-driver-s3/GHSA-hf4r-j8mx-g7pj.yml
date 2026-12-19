@@ -1,0 +1,29 @@
+---
+identifier: "GHSA-hf4r-j8mx-g7pj"
+identifiers:
+- "GHSA-hf4r-j8mx-g7pj"
+package_slug: "npm/@wbce-d9/storage-driver-s3"
+title: "d9: Directus's S3 assets become unavailable after a burst of HEAD requests"
+description: "There's some tools that use Directus to sync content and assets.\nSome
+  of those tools use HEAD method, like Shopify, to check the existence of files.\nAlthough,
+  when making many HEAD requests at once, at some point, all assets are being served
+  as 403."
+date: "2026-12-09"
+pubdate: "2026-12-09"
+affected_range: "<10.0.6"
+fixed_versions:
+- "10.0.6"
+affected_versions: "All versions before 10.0.6"
+not_impacted: "All versions starting from 10.0.6"
+solution: "Upgrade to version 10.0.6 or above."
+urls:
+- "https://github.com/advisories/GHSA-hf4r-j8mx-g7pj"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-hf4r-j8mx-g7pj"
+- "https://github.com/LaWebcapsule/d9/pull/475"
+- "https://github.com/LaWebcapsule/d9/commit/7914db700b5134d019074a18b958480d5819e0fd"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+uuid: "2276b658-381d-527b-a94d-5a5195788928"
+cwe_ids:
+- "CWE-770"
+- "CWE-937"
+- "CWE-1035"

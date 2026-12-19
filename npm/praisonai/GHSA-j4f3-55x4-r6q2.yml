@@ -18,7 +18,7 @@ description: "The published npm package `praisonai` exports a TypeScript `MCPSer
   port is exposed.\n\nThis lets any network client that can reach the HTTP port list
   tools and invoke registered server-side tools without credentials. Supplying `Authorization:
   Bearer invalid` makes no difference."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=1.5.0 <1.7.2"
 fixed_versions:
@@ -30,6 +30,9 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-57139"
 - "https://github.com/advisories/GHSA-j4f3-55x4-r6q2"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-j4f3-55x4-r6q2"
+- "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27"
+- "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.60"
+- "https://nvd.nist.gov/vuln/detail/cve-2026-57139"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
 uuid: "fc14f314-df4e-4e42-9732-cd31e2144a2e"
 cwe_ids:

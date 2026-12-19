@@ -1,6 +1,7 @@
 ---
 identifier: "GHSA-68r5-9hpg-7qw9"
 identifiers:
+- "CVE-2026-77279"
 - "GHSA-68r5-9hpg-7qw9"
 package_slug: "maven/org.openidentityplatform.opendj/opendj-dsml-servlet"
 title: "OpenDJ unauthenticated SSRF, local file read and unbounded-read DoS in the
@@ -16,7 +17,7 @@ description: "The DSMLv2 SOAP gateway (opendj-dsml-servlet) in OpenIdentityPlatf
   to an http/https allowlist, rejects loopback/link-local/private/reserved targets,
   refuses HTTP redirects, and caps the bytes read. The gateway also now requires container-managed
   authentication by default."
-date: "2026-07-24"
+date: "2026-12-11"
 pubdate: "2026-07-24"
 affected_range: "[,5.1.2)"
 fixed_versions:
@@ -25,6 +26,7 @@ affected_versions: "All versions before 5.1.2"
 not_impacted: "All versions starting from 5.1.2"
 solution: "Upgrade to version 5.1.2 or above."
 urls:
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-77279"
 - "https://github.com/advisories/GHSA-68r5-9hpg-7qw9"
 - "https://github.com/OpenIdentityPlatform/OpenDJ/security/advisories/GHSA-68r5-9hpg-7qw9"
 - "https://github.com/OpenIdentityPlatform/OpenDJ/commit/131e8576dcf3613f944c3e02527959bbf52370c3"

@@ -1,0 +1,29 @@
+---
+identifier: "GHSA-xj2x-f8qw-37mr"
+identifiers:
+- "GHSA-xj2x-f8qw-37mr"
+package_slug: "cargo/bcrypt"
+title: "bcrypt: Non-ASCII hash input can cause verification panic"
+description: "`bcrypt::verify(password, hash)` and `HashParts::from_str(hash)` panic
+  in `str::slice_error_fail` when given a 60-byte `&str` containing a multi-byte UTF-8
+  character at certain byte positions."
+date: "2026-12-03"
+pubdate: "2026-12-03"
+affected_range: ">=0.19.0 <0.19.2"
+fixed_versions:
+- "0.19.2"
+affected_versions: "All versions starting from 0.19.0 before 0.19.2"
+not_impacted: "All versions before 0.19.0, all versions starting from 0.19.2"
+solution: "Upgrade to version 0.19.2 or above."
+urls:
+- "https://github.com/advisories/GHSA-xj2x-f8qw-37mr"
+- "https://github.com/Keats/rust-bcrypt/pull/103"
+- "https://github.com/Keats/rust-bcrypt/commit/084bedde0aa5501c6d6a0287f6d6857e793fde85"
+- "https://github.com/Keats/rust-bcrypt/releases/tag/v0.19.2"
+- "https://rustsec.org/advisories/RUSTSEC-2026-0199.html"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+uuid: "e5fb47b5-a4e8-56ae-9f67-7ee1cb367a7a"
+cwe_ids:
+- "CWE-248"
+- "CWE-937"
+- "CWE-1035"

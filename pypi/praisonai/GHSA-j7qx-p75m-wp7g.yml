@@ -21,7 +21,7 @@ description: "PraisonAI's Dynamic Context Discovery feature exposes artifact hel
   that can influence those tool\narguments can read files readable by the PraisonAI
   process, such as project\n`.env` files, cloud credentials, SSH keys, source files,
   or other local data."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=3.8.1,<4.6.59"
 fixed_versions:
@@ -33,6 +33,8 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-56834"
 - "https://github.com/advisories/GHSA-j7qx-p75m-wp7g"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-j7qx-p75m-wp7g"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3514.yaml"
+- "https://pypi.org/project/praisonai"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
 uuid: "3c282d76-4903-4d65-ad24-f78a0cba309d"
 cwe_ids:

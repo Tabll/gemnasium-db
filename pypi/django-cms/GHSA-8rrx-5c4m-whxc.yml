@@ -1,0 +1,60 @@
+---
+identifier: "GHSA-8rrx-5c4m-whxc"
+identifiers:
+- "GHSA-8rrx-5c4m-whxc"
+package_slug: "pypi/django-cms"
+title: "django-cms missing authorization exposes non-PageContent plugin content"
+description: "The frontend-editing object endpoints `render_object_preview` and `render_object_edit`
+  performed no object-level authorization for objects that are not `PageContent`.
+  Both are registered through `admin_site.admin_view()`, which only requires an active
+  staff account, so **any authenticated, active staff user — including one holding
+  no permissions at all — could render, and therefore read, the full plugin content
+  of any frontend-editable object**, without permission to view or change it:\n\n```\nGET
+  /<lang>/admin/cms/placeholder/object/<content_type_id>/preview/<object_id>/\nGET
+  /<lang>/admin/cms/placeholder/object/<content_type_id>/edit/<object_id>/\n```\n\nBoth
+  `content_type_id` and `object_id` are small sequential integers and can be enumerated.\n\nThe
+  `PageContent` branch of `render_object_endpoint()` was authorized (via `render_page()`
+  → `user_can_view_page()`), but the branch handling every other frontend-editable
+  model was not. The three checks that did run on that path — `is_editable_model()`,
+  membership in `toolbar_enabled_models`, and `toolbar.object_is_editable()` — are
+  capability and versioning-state checks, not permission checks, and the last is skipped
+  entirely for preview.\n\nThis is an **incomplete fix for GHSA-8qj2-c6q4-f399**.
+  That advisory added `user_can_view_placeholder_source()` to the non-`PageContent`
+  branch of the sibling endpoint `render_object_structure`, but the identical branch
+  in `render_object_endpoint` — which backs both preview and edit — was left unchanged.
+  The endpoints patched here disclose more than the one patched previously: the structure
+  board exposes placeholder and plugin metadata, whereas preview and edit render the
+  object's complete plugin output.\n\nImpact is limited to disclosure. The plugin
+  mutation endpoints (`add_plugin`, `edit_plugin`, `delete_plugin`, `move_plugin`,
+  `clear_placeholder`) enforce change permission independently and correctly deny
+  the same actor, hence `I:N` in the vector.\n\nDeployments are affected if they register
+  a non-`PageContent` model for frontend editing through `cms_toolbar_enabled_models`.
+  This includes common add-ons: for example `djangocms-alias` registers `AliasContent`,
+  whose render function returns a `TemplateResponse` without a permission check of
+  its own. Aliases routinely hold content scoped to particular editors or sites."
+date: "2026-12-09"
+pubdate: "2026-12-09"
+affected_range: ">=4.0.0,<5.0.11||>=5.1.0,<5.1.2"
+fixed_versions:
+- "5.0.11"
+- "5.1.2"
+affected_versions: "All versions starting from 4.0.0 before 5.0.11, all versions starting
+  from 5.1.0 before 5.1.2"
+not_impacted: "All versions before 4.0.0, all versions starting from 5.0.11 before
+  5.1.0, all versions starting from 5.1.2"
+solution: "Upgrade to versions 5.0.11, 5.1.2 or above."
+urls:
+- "https://github.com/advisories/GHSA-8rrx-5c4m-whxc"
+- "https://github.com/django-cms/django-cms/security/advisories/GHSA-8rrx-5c4m-whxc"
+- "https://github.com/django-cms/django-cms/pull/8794"
+- "https://github.com/django-cms/django-cms/pull/8809"
+- "https://github.com/django-cms/django-cms/commit/040a7b1ba3eeed017bb2ebae795c5c011d3fab88"
+- "https://github.com/django-cms/django-cms/commit/542c331ed0e2180a6d6401893d14e86bdac09495"
+- "https://github.com/django-cms/django-cms/releases/tag/5.0.11"
+- "https://github.com/django-cms/django-cms/releases/tag/5.1.2"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+uuid: "90d03f56-628b-57aa-a22f-f9767a40bfaa"
+cwe_ids:
+- "CWE-862"
+- "CWE-937"
+- "CWE-1035"

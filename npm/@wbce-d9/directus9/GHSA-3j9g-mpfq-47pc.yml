@@ -1,0 +1,34 @@
+---
+identifier: "GHSA-3j9g-mpfq-47pc"
+identifiers:
+- "GHSA-3j9g-mpfq-47pc"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9 exposes sensitive hash fields in item revision history"
+description: "Directus stores revision records (in `directus_revisions`) whenever
+  items are created or updated. Due to the revision snapshot code not consistently
+  calling the `prepareDelta` sanitization pipeline, sensitive fields (including user
+  tokens, two-factor authentication secrets, external auth identifiers, auth data,
+  stored credentials, and AI provider API keys) could be stored in plaintext within
+  revision records."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.0.21"
+fixed_versions:
+- "12.0.21"
+affected_versions: "All versions before 12.0.21"
+not_impacted: "All versions starting from 12.0.21"
+solution: "Upgrade to version 12.0.21 or above."
+urls:
+- "https://github.com/advisories/GHSA-3j9g-mpfq-47pc"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-3j9g-mpfq-47pc"
+- "https://github.com/LaWebcapsule/d9/pull/427"
+- "https://github.com/LaWebcapsule/d9/commit/7956e594eedf194da2565f13971a5c136579ad3c"
+- "https://github.com/LaWebcapsule/d9/releases/tag/v12.0.21"
+- "https://github.com/advisories/GHSA-mvv8-v4jj-g47j"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+uuid: "422695cb-9ea0-5598-b4b1-5d879d40926e"
+cwe_ids:
+- "CWE-200"
+- "CWE-312"
+- "CWE-937"
+- "CWE-1035"

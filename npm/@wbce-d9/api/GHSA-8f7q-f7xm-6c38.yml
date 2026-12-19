@@ -1,0 +1,29 @@
+---
+identifier: "GHSA-8f7q-f7xm-6c38"
+identifiers:
+- "GHSA-8f7q-f7xm-6c38"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Directus Has Improper Permission Handling on Deleted Fields"
+description: "Directus does not properly clean up field-level permissions when a field
+  is deleted. If a new field with the same name is created later, the system automatically
+  re-applies the old permissions, which can lead to unauthorized access."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.6.1"
+fixed_versions:
+- "12.6.1"
+affected_versions: "All versions before 12.6.1"
+not_impacted: "All versions starting from 12.6.1"
+solution: "Upgrade to version 12.6.1 or above."
+urls:
+- "https://github.com/advisories/GHSA-8f7q-f7xm-6c38"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-8f7q-f7xm-6c38"
+- "https://github.com/LaWebcapsule/d9/pull/429"
+- "https://github.com/LaWebcapsule/d9/commit/90fb2e7bf0bfcc3a51071ca111c1d998cc1b7e65"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:N"
+uuid: "8f57b3fe-daa8-5b82-9d4b-36e5e1f29d1c"
+cwe_ids:
+- "CWE-284"
+- "CWE-863"
+- "CWE-937"
+- "CWE-1035"

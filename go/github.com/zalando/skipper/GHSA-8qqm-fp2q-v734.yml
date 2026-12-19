@@ -8,14 +8,14 @@ title: "Skipper: Incomplete fix for CVE-2026-50197: an oversized body can bypass
   deny-on-presence Rego policies"
 description: "A wrong policy can be an open door.\nYou have to check `input.attributes.request.http.truncated_body`
   in your policy."
-date: "2026-09-25"
+date: "2026-12-10"
 pubdate: "2026-07-17"
-affected_range: "<0.27.26"
+affected_range: "<0.27.35"
 fixed_versions:
-- "0.27.26"
-affected_versions: "All versions before 0.27.26"
-not_impacted: "All versions starting from 0.27.26"
-solution: "Upgrade to version 0.27.26 or above."
+- "0.27.35"
+affected_versions: "All versions before 0.27.35"
+not_impacted: "All versions starting from 0.27.35"
+solution: "Upgrade to version 0.27.35 or above."
 urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-65838"
 - "https://github.com/advisories/GHSA-8qqm-fp2q-v734"

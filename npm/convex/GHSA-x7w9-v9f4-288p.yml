@@ -1,0 +1,37 @@
+---
+identifier: "GHSA-x7w9-v9f4-288p"
+identifiers:
+- "GHSA-x7w9-v9f4-288p"
+package_slug: "npm/convex"
+title: "Convex CLI hardcoded local deployment secret enables code execution via malicious
+  websites"
+description: "**Fix: in each project that uses a local deployment, update to `convex@1.41.0`
+  or later, then run `npx convex dev` before using the local deployment again.**\n\nBefore
+  `convex@1.41.0`, the Convex CLI started every local deployment with the same hardcoded
+  instance secret. Anyone could use it to create a valid admin key. Because the local
+  backend accepts cross-origin requests from any website, a malicious page visited
+  while a local deployment runs could deploy code to it with that admin key, and run
+  it on the developer's computer.\n\nThis affects [local deployments](https://docs.convex.dev/cli/local-deployments):
+  dev deployments that the Convex CLI runs on your computer while you are logged in
+  to Convex, for example with `npx convex dev --local` or `npx convex deployment create
+  local`. Other ways of using Convex are not affected (see Impact).\n\n**Convex  strongly
+  recommends updating to `convex@1.41.0` or later.**"
+date: "2026-12-14"
+pubdate: "2026-12-14"
+affected_range: ">=1.15.0 <1.41.0"
+fixed_versions:
+- "1.41.0"
+affected_versions: "All versions starting from 1.15.0 before 1.41.0"
+not_impacted: "All versions before 1.15.0, all versions starting from 1.41.0"
+solution: "Upgrade to version 1.41.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-x7w9-v9f4-288p"
+- "https://github.com/convex/convex-backend/security/advisories/GHSA-x7w9-v9f4-288p"
+- "https://github.com/convex/convex-backend/commit/58a14389d5752cc9c3303f6fe71a1d942453c821"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+uuid: "1c4fe609-95dd-5b3d-9095-5d4acb8c01e9"
+cwe_ids:
+- "CWE-321"
+- "CWE-937"
+- "CWE-1035"

@@ -17,7 +17,7 @@ description: "PraisonAI's Async Jobs API validates `webhook_url` when a job requ
   Request Forgery via Unvalidated webhook_url in Jobs API\"). I defer\nto maintainers
   on whether this should be a new advisory/CVE or an amendment to\nthe prior advisory,
   but current supported releases still appear affected."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=4.5.126,<4.6.59"
 fixed_versions:
@@ -29,6 +29,8 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-57114"
 - "https://github.com/advisories/GHSA-rjvw-7vvw-549v"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-rjvw-7vvw-549v"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3519.yaml"
+- "https://pypi.org/project/praisonai"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
 uuid: "ce27274c-18ab-452e-b5ee-fb744c5cca1b"
 cwe_ids:

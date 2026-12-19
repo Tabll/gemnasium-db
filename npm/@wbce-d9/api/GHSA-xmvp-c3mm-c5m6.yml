@@ -1,0 +1,30 @@
+---
+identifier: "GHSA-xmvp-c3mm-c5m6"
+identifiers:
+- "GHSA-xmvp-c3mm-c5m6"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Directus tokens are not redacted in Flow logs, exposing session credentials
+  to all admin"
+description: "When using Directus Flows with the WebHook trigger, all incoming request
+  details are logged including security sensitive data like access and refresh tokens
+  in cookies."
+date: "2026-12-09"
+pubdate: "2026-12-09"
+affected_range: "<12.7.3"
+fixed_versions:
+- "12.7.3"
+affected_versions: "All versions before 12.7.3"
+not_impacted: "All versions starting from 12.7.3"
+solution: "Upgrade to version 12.7.3 or above."
+urls:
+- "https://github.com/advisories/GHSA-xmvp-c3mm-c5m6"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-xmvp-c3mm-c5m6"
+- "https://github.com/LaWebcapsule/d9/pull/465"
+- "https://github.com/LaWebcapsule/d9/commit/ff27c30fa40a919dfe24a9968bd06eeb9b68a965"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:H/I:N/A:N"
+uuid: "db9a4103-d2b3-5a8a-849b-944cbd3df0e8"
+cwe_ids:
+- "CWE-200"
+- "CWE-532"
+- "CWE-937"
+- "CWE-1035"

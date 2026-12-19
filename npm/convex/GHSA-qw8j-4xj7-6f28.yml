@@ -1,0 +1,34 @@
+---
+identifier: "GHSA-qw8j-4xj7-6f28"
+identifiers:
+- "GHSA-qw8j-4xj7-6f28"
+package_slug: "npm/convex"
+title: "convex: DNS rebinding can execute code on a developer’s computer in anonymous
+  mode"
+description: "**Fix: update to `convex@1.48.0` or later and restart `npx convex dev`.**\n\nIn
+  `convex` 1.41.0 to 1.47.0, the local dashboard that `npx convex dev` serves in anonymous
+  mode (including [agent mode](https://docs.convex.dev/cli/agent-mode)) was vulnerable
+  to DNS rebinding. A malicious website could read the deployment's admin key from
+  the dashboard server, then deploy code to the local deployment and run it on the
+  developer's computer.\n\nConvex cloud deployments, self-hosted deployments and local
+  deployments of logged-in users are not affected.\n\n**We strongly recommend updating
+  to `convex@1.48.0` or later.**"
+date: "2026-12-12"
+pubdate: "2026-12-12"
+affected_range: ">=1.41.0 <1.48.0"
+fixed_versions:
+- "1.48.0"
+affected_versions: "All versions starting from 1.41.0 before 1.48.0"
+not_impacted: "All versions before 1.41.0, all versions starting from 1.48.0"
+solution: "Upgrade to version 1.48.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-qw8j-4xj7-6f28"
+- "https://github.com/convex/convex-backend/security/advisories/GHSA-qw8j-4xj7-6f28"
+- "https://github.com/convex/convex-backend/commit/6b0fa7556950b44ebffc52bcb9b4ef11c7047d7e"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+uuid: "3f74fe56-2798-5db4-82d7-afdfd026f748"
+cwe_ids:
+- "CWE-346"
+- "CWE-937"
+- "CWE-1035"

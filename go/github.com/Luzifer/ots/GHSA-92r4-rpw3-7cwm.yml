@@ -1,0 +1,30 @@
+---
+identifier: "GHSA-92r4-rpw3-7cwm"
+identifiers:
+- "GHSA-92r4-rpw3-7cwm"
+package_slug: "go/github.com/Luzifer/ots"
+title: "OTS Redis storage backend allows non-atomic one-time secret retrieval under
+  concurrent requests"
+description: "The Redis storage backend performs secret retrieval and deletion as
+  two separate operations (`GET` followed by `DEL`). Under highly concurrent access
+  to the same secret ID, more than one request may read the secret before it is deleted.
+  This can violate the intended one-time-read property for Redis-backed deployments."
+date: "2026-12-03"
+pubdate: "2026-12-03"
+affected_range: "<1.21.8"
+fixed_versions:
+- "1.21.8"
+affected_versions: "All versions before 1.21.8"
+not_impacted: "All versions starting from 1.21.8"
+solution: "Upgrade to version 1.21.8 or above."
+urls:
+- "https://github.com/advisories/GHSA-92r4-rpw3-7cwm"
+- "https://github.com/Luzifer/ots/security/advisories/GHSA-92r4-rpw3-7cwm"
+- "https://github.com/Luzifer/ots/commit/035019e443819919190a0c1e4cd96e2ff33aa754"
+- "https://github.com/Luzifer/ots/releases#release-v1.21.8"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+uuid: "0f3c45e8-2e0e-5a65-916d-05c16fdef63d"
+cwe_ids:
+- "CWE-367"
+- "CWE-937"
+- "CWE-1035"

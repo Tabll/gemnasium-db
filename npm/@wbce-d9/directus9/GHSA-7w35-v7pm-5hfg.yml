@@ -1,0 +1,38 @@
+---
+identifier: "GHSA-7w35-v7pm-5hfg"
+identifiers:
+- "GHSA-7w35-v7pm-5hfg"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9: Directus Has GraphQL Alias Amplification Denial of Service Due to Missing
+  Query Cost/Complexity Limits"
+description: "Directus' GraphQL endpoints (`/graphql` and `/graphql/system`) did not
+  deduplicate resolver invocations within a single request. An authenticated user
+  could exploit GraphQL aliasing to repeat an expensive relational query many times
+  in a single request, forcing the server to execute a large number of independent
+  complex database queries concurrently, multiplying database load linearly with the
+  number of aliases. The existing token limit on GraphQL queries still permitted enough
+  aliases for significant resource exhaustion, while the relational depth limit applied
+  per alias without reducing the total number executed. Rate limiting is disabled
+  by default, meaning no built-in throttle prevented this from causing CPU, memory,
+  and I/O exhaustion that could degrade or crash the service. Any authenticated user,
+  including those with minimal read-only permissions, could trigger this condition."
+date: "2026-12-09"
+pubdate: "2026-12-09"
+affected_range: "<12.0.25"
+fixed_versions:
+- "12.0.25"
+affected_versions: "All versions before 12.0.25"
+not_impacted: "All versions starting from 12.0.25"
+solution: "Upgrade to version 12.0.25 or above."
+urls:
+- "https://github.com/advisories/GHSA-7w35-v7pm-5hfg"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-7w35-v7pm-5hfg"
+- "https://github.com/LaWebcapsule/d9/pull/476"
+- "https://github.com/LaWebcapsule/d9/commit/86ade753e889713fd59b543b482150a655a64cf2"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+uuid: "9d09d91d-81cf-576f-963f-9d6fd26c1c58"
+cwe_ids:
+- "CWE-400"
+- "CWE-770"
+- "CWE-937"
+- "CWE-1035"

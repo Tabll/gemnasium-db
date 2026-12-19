@@ -19,7 +19,7 @@ description: "The published npm package `praisonai` exports a TypeScript `Sandbo
   same sandboxed command environment.\n\nThis is a network-isolation protection failure
   in an exported npm API and CLI mode. It is not a generic claim that every PraisonAI
   sandbox backend is affected."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=1.2.3 <1.7.2"
 fixed_versions:
@@ -31,6 +31,9 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-57135"
 - "https://github.com/advisories/GHSA-gqmf-56h7-rrpf"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-gqmf-56h7-rrpf"
+- "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27"
+- "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.60"
+- "https://nvd.nist.gov/vuln/detail/cve-2026-57135"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:L"
 uuid: "9a049d46-a683-46fe-ae9d-dcbf7878acdf"
 cwe_ids:

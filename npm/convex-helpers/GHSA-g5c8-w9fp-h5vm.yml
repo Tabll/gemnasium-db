@@ -1,0 +1,39 @@
+---
+identifier: "GHSA-g5c8-w9fp-h5vm"
+identifiers:
+- "GHSA-g5c8-w9fp-h5vm"
+package_slug: "npm/convex-helpers"
+title: "convex-helpers stream and paginator cursors can bypass index range constraints"
+description: "In `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream`
+  helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams)
+  (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#manual-pagination)
+  (`convex-helpers/server/pagination`) may not validate the `cursor` / `endCursor`
+  it receives against the index range the query was declared with.\n\nWhen such a
+  cursor falls outside the declared range (for example `q.eq(\"userId\", …)`), the
+  helper may execute queries that escape that range.\n\nThese cursors are plain JSON-encoded
+  index keys, so a client can supply one that was issued for a different query, or
+  craft one by hand.\n\nWe rolled out a temporary server-side fix to all Convex cloud
+  deployments that applies the fix at runtime. **We strongly recommend that all users
+  of convex-helpers update to `convex-helpers@0.1.127` (or newer).**"
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: ">=0.1.64 <0.1.127"
+fixed_versions:
+- "0.1.127"
+affected_versions: "All versions starting from 0.1.64 before 0.1.127"
+not_impacted: "All versions before 0.1.64, all versions starting from 0.1.127"
+solution: "Upgrade to version 0.1.127 or above."
+urls:
+- "https://github.com/advisories/GHSA-g5c8-w9fp-h5vm"
+- "https://github.com/get-convex/convex-helpers/security/advisories/GHSA-g5c8-w9fp-h5vm"
+- "https://github.com/convex/convex-helpers/pull/1017"
+- "https://github.com/convex/convex-helpers/commit/b4007730e114096188e531a7e2ff8a6b2b0d7de7"
+- "https://github.com/convex/convex-helpers/releases/tag/npm/0.1.127"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+uuid: "a04dc725-e6bc-5579-94a3-07aa0f75f564"
+cwe_ids:
+- "CWE-20"
+- "CWE-639"
+- "CWE-937"
+- "CWE-1035"

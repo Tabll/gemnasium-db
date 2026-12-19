@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-3xcw-6mj4-4c25"
+identifiers:
+- "GHSA-3xcw-6mj4-4c25"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate
+  Queries"
+description: "Aggregate functions (`min`, `max`) applied to fields with the `conceal`
+  special type incorrectly return raw database values instead of the masked placeholder.
+  When combined with `groupBy`, any authenticated user with read access to the affected
+  collection can extract concealed field values, including static API tokens and two-factor
+  authentication secrets from `directus_users`."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.0.21"
+fixed_versions:
+- "12.0.21"
+affected_versions: "All versions before 12.0.21"
+not_impacted: "All versions starting from 12.0.21"
+solution: "Upgrade to version 12.0.21 or above."
+urls:
+- "https://github.com/advisories/GHSA-3xcw-6mj4-4c25"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-3xcw-6mj4-4c25"
+- "https://github.com/LaWebcapsule/d9/pull/425"
+- "https://github.com/LaWebcapsule/d9/commit/7e0403632d8c11d2d2bcba1b43aec432a6ed185d"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+uuid: "dd490822-a2af-53d3-b208-6879b3f0dcb1"
+cwe_ids:
+- "CWE-200"
+- "CWE-863"
+- "CWE-937"
+- "CWE-1035"

@@ -1,0 +1,74 @@
+---
+identifier: "GHSA-976q-w6ch-6w82"
+identifiers:
+- "GHSA-976q-w6ch-6w82"
+package_slug: "pypi/django-cms"
+title: "Django-cms Page-tree copy, duplicate and move can disclose view-restricted
+  pages and discard their view restrictions"
+description: "With `CMS_PERMISSION=True`, three page-tree operations relocate pages
+  without preserving the view restrictions that protected them, and two of them authorize
+  only the entry point of the subtree they act on. In each case content protected
+  by per-page view restrictions can end up readable by anonymous visitors.\n\n**Copy.**
+  An authenticated delegated CMS editor who can view a source page and add pages at
+  a destination can copy descendants they cannot view. When permission copying is
+  disabled, the copied descendants lose their source PagePermission records. At an
+  unrestricted destination, their content can become accessible to anonymous visitors.
+  A separate defect in the same operation ignores `copy_permissions` for the copied
+  root: even when the operator selects Copy permissions, the root's own PagePermission
+  records are omitted, so a root restricted by those records can become publicly readable
+  at an unrestricted destination.\n\n**Duplicate.** The single-page Duplicate creates
+  the new page with no PagePermission records at all. Since GHSA-6x92-6vx4-5fwr the
+  editor must be able to view the source, so this is publication rather than disclosure
+  to the editor: a view-restricted page duplicated into an unrestricted destination
+  becomes anonymously readable, and the Duplicate flow offers no permission-copying
+  option at all.\n\n**Move.** Moving a page out of a restricted branch discards the
+  view restrictions that it and its descendants inherited from the ancestors they
+  leave behind. Unlike Copy and Duplicate this exposes the original pages rather than
+  a new copy, and `PageAdmin.move_page` authorizes only the moved root, so descendants
+  the moving editor is not allowed to view are exposed as well — and become readable
+  to that editor afterwards.\n\n\nCopy:\n\n1. Create a public source page with a child
+  restricted to another user. Put a distinct text marker on the child.\n2. Give a
+  staff editor add/change model permissions and an add/change CMS grant in a separate
+  destination subtree, without source view or change access to the restricted child.\n3.
+  Confirm the original child is unreadable to the editor and returns 404 to an anonymous
+  visitor.\n4. As the editor, POST to `/en/admin/cms/page/<source_id>/copy-page/`
+  with `position=0`, `target=<destination_id>` and `copy_permissions=`.\n5. On vulnerable
+  code, the copy succeeds. The copied child has no view restriction and its marker
+  is served to an anonymous visitor when the destination is public.\n\nFor the second
+  copy defect, copy a root restricted to the copying editor with `copy_permissions=on`
+  into a public destination. On vulnerable code, the copied root has no permission
+  records and is anonymously readable.\n\nDuplicate: give the editor view access to
+  a restricted page carrying a marker, then POST the Duplicate form for that page's
+  content object with `parent_page=<public destination>`. On vulnerable code the duplicate
+  has no view restriction and the marker is served to an anonymous visitor.\n\nMove:
+  place the marker page below a page restricted to another user, give the editor change
+  and move rights on an intermediate page but no access to the marker page below it,
+  then POST to `/en/admin/cms/page/<intermediate_id>/move-page/` with `position=0`
+  and `target=<public destination>`. On vulnerable code the whole moved subtree, including
+  the page the editor could not view, loses its inherited restriction and is served
+  to anonymous visitors at its new URL."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<5.0.12||>=5.1.0-a.1,<5.1.3"
+fixed_versions:
+- "5.0.12"
+- "5.1.3"
+affected_versions: "All versions before 5.0.12, all versions starting from 5.1.0-a.1
+  before 5.1.3"
+not_impacted: "All versions starting from 5.0.12 before 5.1.0-a.1, all versions starting
+  from 5.1.3"
+solution: "Upgrade to versions 5.0.12, 5.1.3 or above."
+urls:
+- "https://github.com/advisories/GHSA-976q-w6ch-6w82"
+- "https://github.com/django-cms/django-cms/security/advisories/GHSA-976q-w6ch-6w82"
+- "https://github.com/django-cms/django-cms/commit/d9bdb7ef883b639eb86ac6685d422e9e5ea760d9"
+- "https://github.com/django-cms/django-cms/commit/ebfa15e141e9b75b05614349a3d09e490c4b2981"
+- "https://github.com/django-cms/django-cms/releases/tag/5.0.12"
+- "https://github.com/django-cms/django-cms/releases/tag/5.1.3"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+uuid: "102ece1e-8a15-52ee-8e95-1762462632ee"
+cwe_ids:
+- "CWE-281"
+- "CWE-862"
+- "CWE-937"
+- "CWE-1035"

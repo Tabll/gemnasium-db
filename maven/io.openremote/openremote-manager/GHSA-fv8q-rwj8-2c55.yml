@@ -1,0 +1,33 @@
+---
+identifier: "GHSA-fv8q-rwj8-2c55"
+identifiers:
+- "GHSA-fv8q-rwj8-2c55"
+package_slug: "maven/io.openremote/openremote-manager"
+title: "OpenRemote: Cross-Realm Syslog Information Disclosure"
+description: "The `SyslogResource` REST endpoint at `GET /api/{realm}/syslog/event`
+  uses the weaker `READ_RULES_ROLE` (read:rules) for access control instead of the
+  `READ_LOGS_ROLE` used by the equivalent WebSocket subscription. More critically,
+  the underlying `SyslogService.getEvents()` method (line 203) builds a JPA query
+  with only time, level, and category filters — no realm filtering. Since the `SyslogEvent`
+  entity has no realm column, ALL tenants' operational log entries are returned to
+  any user with the common `read:rules` role."
+date: "2026-12-18"
+pubdate: "2026-12-18"
+affected_range: "[,1.26.2)"
+fixed_versions:
+- "1.26.2"
+affected_versions: "All versions before 1.26.2"
+not_impacted: "All versions starting from 1.26.2"
+solution: "Upgrade to version 1.26.2 or above."
+urls:
+- "https://github.com/advisories/GHSA-fv8q-rwj8-2c55"
+- "https://github.com/openremote/openremote/security/advisories/GHSA-fv8q-rwj8-2c55"
+- "https://github.com/openremote/core/commit/3b5e268f778f7854dd9087c0b4510b75eed18615"
+- "https://github.com/openremote/core/releases/tag/1.26.2"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+uuid: "45b92f7b-046f-5f73-ab90-fff2f9e3f0e4"
+cwe_ids:
+- "CWE-200"
+- "CWE-532"
+- "CWE-937"
+- "CWE-1035"

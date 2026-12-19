@@ -1,0 +1,33 @@
+---
+identifier: "GHSA-x9gr-mm2r-m58r"
+identifiers:
+- "GHSA-x9gr-mm2r-m58r"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Unauthenticated invite re-send ignores permissions and `invite_url` allow
+  list, enabling takeover of pending accounts"
+description: "`POST /users/invite` re-sends the invitation of a user who is already
+  invited with the same role without any permission check, and without checking `invite_url`
+  against `USER_INVITE_URL_ALLOW_LIST`. Any caller, unauthenticated included, who
+  knows the email of a pending invitee and the UUID of its role can have a fresh invitation
+  mailed to the invitee, with a link to a URL they control. If the invitee follows
+  that link, the invite token reaches the attacker, who can accept the invitation,
+  set the password and take over the pending account."
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: "<12.9.2"
+fixed_versions:
+- "12.9.2"
+affected_versions: "All versions before 12.9.2"
+not_impacted: "All versions starting from 12.9.2"
+solution: "Upgrade to version 12.9.2 or above."
+urls:
+- "https://github.com/advisories/GHSA-x9gr-mm2r-m58r"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-x9gr-mm2r-m58r"
+- "https://github.com/LaWebcapsule/d9/pull/535"
+- "https://github.com/LaWebcapsule/d9/commit/bcbd0c69dce22447b454b081bf3d43821edf0431"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N"
+uuid: "81887a0e-b662-5ecd-b891-2515d20e22e1"
+cwe_ids:
+- "CWE-862"
+- "CWE-937"
+- "CWE-1035"

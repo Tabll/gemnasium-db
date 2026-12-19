@@ -24,7 +24,7 @@ description: "The published npm package `praisonai` ships `dist/tools/utility-to
   this helper to lower-trust users, prompts, model output, or plugin/tool input.\n\nThe
   PoV is deterministic and local-only. It installs only the npm package, runs harmless
   marker commands, and does not contact any live service after installation."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=1.5.1 <1.7.2"
 fixed_versions:
@@ -36,6 +36,9 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-57133"
 - "https://github.com/advisories/GHSA-5jv7-2mjm-h6qj"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-5jv7-2mjm-h6qj"
+- "https://github.com/MervinPraison/PraisonAI/commit/6b4b59fbe71a74983626c7a0cf7e10c47cd004f9"
+- "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.62"
+- "https://nvd.nist.gov/vuln/detail/cve-2026-57133"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
 uuid: "d97d8451-83a4-4be8-a474-891e54e9d987"
 cwe_ids:

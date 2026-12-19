@@ -1,0 +1,30 @@
+---
+identifier: "GHSA-579h-4cfp-fh53"
+identifiers:
+- "GHSA-579h-4cfp-fh53"
+package_slug: "npm/@convex-dev/auth"
+title: "convex-dev/auth: Unauthorized cross-table document modification via caller-controlled
+  IDs"
+description: "An unauthenticated caller could delete or modify a document in any table
+  by ID. Convex IDs can't be guessed, but are often available within apps that query
+  data."
+date: "2026-12-14"
+pubdate: "2026-12-14"
+affected_range: "<0.0.96"
+fixed_versions:
+- "0.0.96"
+affected_versions: "All versions before 0.0.96"
+not_impacted: "All versions starting from 0.0.96"
+solution: "Upgrade to version 0.0.96 or above."
+urls:
+- "https://github.com/advisories/GHSA-579h-4cfp-fh53"
+- "https://github.com/get-convex/convex-auth/security/advisories/GHSA-579h-4cfp-fh53"
+- "https://github.com/convex/convex-auth/pull/665"
+- "https://github.com/convex/convex-auth/commit/d2c2b827064405be7fadd7cba4245cdc1cfca4f2"
+- "https://github.com/convex/convex-auth/releases/tag/v0.0.96"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+uuid: "63781ced-6439-525d-b354-6c2bb87d95e3"
+cwe_ids:
+- "CWE-639"
+- "CWE-937"
+- "CWE-1035"

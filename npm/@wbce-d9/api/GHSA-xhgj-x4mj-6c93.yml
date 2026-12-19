@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-xhgj-x4mj-6c93"
+identifiers:
+- "GHSA-xhgj-x4mj-6c93"
+package_slug: "npm/@wbce-d9/api"
+title: "d9 SSRF via file import: default deny list does not cover private/IPv6 ranges;
+  redirects are unbounded and not re-validated per hop"
+description: "The URL import feature validates the target IP against a deny list before
+  fetching. The\nDNS-rebinding vector (CVE-2023-26492) is mitigated because the actual
+  connected socket\nIP is re-checked. However the default deny list only contains
+  `0.0.0.0` and\n`169.254.169.254`, so RFC1918, CGNAT and IPv6 ranges are reachable
+  out of the box, there\nis no allowlist, and no redirect limit is configured. An
+  authenticated user with import\npermission can reach internal services and read
+  their responses (full-read SSRF)."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.6.0"
+fixed_versions:
+- "12.6.0"
+affected_versions: "All versions before 12.6.0"
+not_impacted: "All versions starting from 12.6.0"
+solution: "Upgrade to version 12.6.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-xhgj-x4mj-6c93"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-xhgj-x4mj-6c93"
+- "https://github.com/LaWebcapsule/d9/commit/cd9638dbf8b3f911aca3f1aaf57dca32027cf661"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+uuid: "99b62006-5d3d-57e0-85de-0a1a663ba54b"
+cwe_ids:
+- "CWE-918"
+- "CWE-937"
+- "CWE-1035"

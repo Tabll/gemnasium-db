@@ -1,0 +1,35 @@
+---
+identifier: "GHSA-vj8w-6ggc-jp53"
+identifiers:
+- "GHSA-vj8w-6ggc-jp53"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9: Directus is vulnerable to denial of service through unauthenticated Argon2
+  hash utility endpoints"
+description: "Directus exposed the utility endpoints `POST /utils/hash/generate` and
+  `POST /utils/hash/verify` to unauthenticated callers. The verify endpoint validated
+  a caller-supplied Argon2 hash directly. Because Argon2 reads its cost parameters
+  (memory, iterations, parallelism) from the encoded hash string, an unauthenticated
+  attacker could supply a hash with very high cost parameters and force the server
+  to perform an expensive verification for each request."
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: "<12.0.29"
+fixed_versions:
+- "12.0.29"
+affected_versions: "All versions before 12.0.29"
+not_impacted: "All versions starting from 12.0.29"
+solution: "Upgrade to version 12.0.29 or above."
+urls:
+- "https://github.com/advisories/GHSA-vj8w-6ggc-jp53"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-vj8w-6ggc-jp53"
+- "https://github.com/LaWebcapsule/d9/pull/529"
+- "https://github.com/LaWebcapsule/d9/commit/009767d2fe77aafb8ae8c0b1136f20387ca291db"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+uuid: "fd2f9465-320f-57df-9688-11b8606c382b"
+cwe_ids:
+- "CWE-306"
+- "CWE-400"
+- "CWE-405"
+- "CWE-770"
+- "CWE-937"
+- "CWE-1035"

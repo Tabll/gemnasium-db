@@ -11,7 +11,7 @@ description: "> DefaultHttpClient follows redirects and forwards Authorization, 
   count exists, enabling infinite loop DoS.\n> Affected: DefaultHttpClient.java lines
   231-245, 1591, 2071\n\n> Suggested fix: Strip sensitive headers on cross-domain
   redirects"
-date: "2026-07-09"
+date: "2026-12-10"
 pubdate: "2026-07-09"
 affected_range: "[1.2.8,3.10.6),[4.0.0-M1,4.10.24),[5.0.0-M1,5.0.1)"
 fixed_versions:

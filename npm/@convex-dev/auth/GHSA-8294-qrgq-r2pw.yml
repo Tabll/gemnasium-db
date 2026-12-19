@@ -1,0 +1,34 @@
+---
+identifier: "GHSA-8294-qrgq-r2pw"
+identifiers:
+- "GHSA-8294-qrgq-r2pw"
+package_slug: "npm/@convex-dev/auth"
+title: "Convex Auth v1: Password brute force bypassing the sign-in rate limit"
+description: "**Convex  strongly recommends Convex Auth v1 users to update to `@convex-dev/auth@0.0.99`
+  or later.**\n\n`@convex-dev/auth` up to 0.0.98 does not apply its failed sign-in
+  rate limit to every path that checks a password. An unauthenticated attacker who
+  knows the email of an account can guess its password without a limit, even when
+  the account is locked after failed sign-ins. A correct guess signs the attacker
+  in as that user.\n\nThis affects every application that uses a password-based provider.
+  Accounts with weak or reused passwords are at most risk."
+date: "2026-12-14"
+pubdate: "2026-12-14"
+affected_range: "<0.0.99"
+fixed_versions:
+- "0.0.99"
+affected_versions: "All versions before 0.0.99"
+not_impacted: "All versions starting from 0.0.99"
+solution: "Upgrade to version 0.0.99 or above."
+urls:
+- "https://github.com/advisories/GHSA-8294-qrgq-r2pw"
+- "https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw"
+- "https://github.com/convex/convex-auth/commit/03d0d726b0176276b5ac77a67db979a959a3e095"
+- "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121"
+- "https://github.com/convex/convex-auth/releases/tag/v0.0.99"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N"
+uuid: "56a8ddac-058d-5f66-b036-e38ece4c9731"
+cwe_ids:
+- "CWE-307"
+- "CWE-937"
+- "CWE-1035"

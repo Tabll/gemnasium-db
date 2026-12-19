@@ -1,0 +1,33 @@
+---
+identifier: "GHSA-2cv2-jjxv-85fg"
+identifiers:
+- "GHSA-2cv2-jjxv-85fg"
+package_slug: "pypi/funcdesc"
+title: "Malicious code in funcdesc (PyPI)"
+description: "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign.
+  On 2026-06-08, malicious phantom releases of funcdesc were published to PyPI using
+  stolen credentials. The package executes a bundled JavaScript payload (via the Bun
+  runtime) on import that harvests and exfiltrates credentials and attempts self-propagation.
+  This entry is a summary; behavior may not be fully characterized here. See the linked
+  references for detailed analysis and indicators of compromise."
+date: "2026-12-01"
+pubdate: "2026-12-01"
+affected_range: "==0.2.2||==0.2.3"
+fixed_versions: []
+affected_versions: "Version 0.2.2, version 0.2.3"
+not_impacted: ""
+solution: "Unfortunately, there is no solution available yet."
+urls:
+- "https://github.com/advisories/GHSA-2cv2-jjxv-85fg"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/funcdesc/PYSEC-2026-591.yaml"
+- "https://inspector.pypi.io/project/funcdesc/0.2.3/packages/ee/07/a3a5d522d90245b00ba11d6f40608c46ce63b4dad69e51f1a197323c4053/funcdesc-0.2.3-py3-none-any.whl//funcdesc-setup.pth"
+- "https://www.endorlabs.com/learn/shai-hulud-hades-wave-hits-six-pypi-bioinformatics-packages"
+- "https://www.stepsecurity.io/blog/the-hades-campaign-pypi-packages"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+uuid: "a77a50c6-4a54-5329-b71b-3df94f456653"
+cwe_ids:
+- "CWE-506"
+- "CWE-509"
+- "CWE-937"
+- "CWE-1035"

@@ -20,7 +20,7 @@ description: "`praisonaiagents.mcp.ToolsMCPServer.run_sse()` builds a Starlette 
   same attacker `Origin` is rejected by PraisonAI's current Streamable HTTP\ntransport
   with HTTP 403. The vulnerability is therefore a sibling transport\nguard gap in
   the legacy SSE wrapper, not intended behavior."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=3.10.0,<4.6.59"
 fixed_versions:
@@ -32,6 +32,12 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-57112"
 - "https://github.com/advisories/GHSA-vmf9-xx9w-86wx"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-vmf9-xx9w-86wx"
+- "https://github.com/MervinPraison/PraisonAI/commit/2adfe7e8323f6deec66925cf15a885b6238895e9"
+- "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.59"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3521.yaml"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonaiagents/PYSEC-2026-3534.yaml"
+- "https://pypi.org/project/praisonai"
+- "https://pypi.org/project/praisonaiagents"
 cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H"
 uuid: "58fdf6cd-a19f-4d00-a7d1-349ffc12388a"
 cwe_ids:

@@ -1,0 +1,40 @@
+---
+identifier: "GHSA-m7hp-ffpv-6jhv"
+identifiers:
+- "GHSA-m7hp-ffpv-6jhv"
+package_slug: "pypi/django-cms"
+title: "django-cms permission cache exposes other sites' page-tree metadata"
+description: "With `CMS_PERMISSION=True` on a multi-site installation, the per-user
+  page-permission cache key does not include the site, while the values it caches
+  are computed per site. After a user's permissions have been cached for a site they
+  legitimately work on, the same cached value is served for every other site. The
+  \"may change at least one page\" gate on the page tree, the page changelist and
+  the page-link autocomplete then passes for sites the user has no rights on, and
+  those endpoints list the pages of that site — titles, slugs, URLs and tree structure
+  — to a user who cannot otherwise see them.\n\n\n1. Configure two sites, A and B,
+  with `CMS_PERMISSION=True`.\n2. Give a staff editor the `change_page` model permission
+  and a `can_change` `PagePermission` on one page of site A, and no permissions at
+  all on site B. Put a distinctly titled page on site B.\n3. As that editor, request
+  `/admin/cms/pagecontent/get-tree/?site=<B>` on a cold cache. The response is 403.\n4.
+  Request the page tree of site A, which is legitimate and warms the cache.\n5. Request
+  `/admin/cms/pagecontent/get-tree/?site=<B>` again. On vulnerable code the response
+  is 200 and contains the site-B page."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: ">=4.0.0,<=5.1.3"
+fixed_versions: []
+affected_versions: "All versions starting from 4.0.0 up to 5.1.3"
+not_impacted: ""
+solution: "Unfortunately, there is no solution available yet."
+urls:
+- "https://github.com/advisories/GHSA-m7hp-ffpv-6jhv"
+- "https://github.com/django-cms/django-cms/security/advisories/GHSA-m7hp-ffpv-6jhv"
+- "https://github.com/django-cms/django-cms/commit/450c700e3beafbe00fec53654beb97c60babc0cc"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+uuid: "ca66734e-d17d-5bf7-931f-4b6f82517551"
+cwe_ids:
+- "CWE-200"
+- "CWE-524"
+- "CWE-863"
+- "CWE-937"
+- "CWE-1035"

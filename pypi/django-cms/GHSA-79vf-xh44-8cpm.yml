@@ -1,0 +1,41 @@
+---
+identifier: "GHSA-79vf-xh44-8cpm"
+identifiers:
+- "GHSA-79vf-xh44-8cpm"
+package_slug: "pypi/django-cms"
+title: "django CMS allows staff users to disclose restricted plugin content via an
+  unscoped parent lookup"
+description: "A staff user with permission to edit a single placeholder can read the
+  rendered content of any plugin in the installation, including plugins on pages and
+  in clipboards they have no permission for. The same request also creates a plugin
+  whose parent lies outside its own placeholder, corrupting the plugin tree."
+date: "2026-12-09"
+pubdate: "2026-12-09"
+affected_range: ">=5.0.0-a.1,<5.0.12||>=5.1.0-dev.1,<5.1.3"
+fixed_versions:
+- "5.0.12"
+- "5.1.3"
+affected_versions: "All versions starting from 5.0.0-a.1 before 5.0.12, all versions
+  starting from 5.1.0-dev.1 before 5.1.3"
+not_impacted: "All versions before 5.0.0-a.1, all versions starting from 5.0.12 before
+  5.1.0-dev.1, all versions starting from 5.1.3"
+solution: "Upgrade to versions 5.0.12, 5.1.3 or above."
+urls:
+- "https://github.com/advisories/GHSA-79vf-xh44-8cpm"
+- "https://github.com/django-cms/django-cms/security/advisories/GHSA-79vf-xh44-8cpm"
+- "https://github.com/django-cms/django-cms/pull/8849"
+- "https://github.com/django-cms/django-cms/pull/8873"
+- "https://github.com/django-cms/django-cms/pull/8880"
+- "https://github.com/django-cms/django-cms/commit/79d1843060f099fb7141dbe157633a9c69fc8594"
+- "https://github.com/django-cms/django-cms/commit/aae42ed6a23dc488ba7d30860e1ab00c42d96948"
+- "https://github.com/django-cms/django-cms/commit/c1267c1d80f3886a03a519f1e534517f3c003c6f"
+- "https://github.com/django-cms/django-cms/releases/tag/5.0.12"
+- "https://github.com/django-cms/django-cms/releases/tag/5.1.3"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N"
+uuid: "b8ba0bd7-93d7-5cb8-b467-72e85a7cf580"
+cwe_ids:
+- "CWE-200"
+- "CWE-639"
+- "CWE-863"
+- "CWE-937"
+- "CWE-1035"

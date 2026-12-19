@@ -1,0 +1,35 @@
+---
+identifier: "GHSA-3422-566c-6jgv"
+identifiers:
+- "GHSA-3422-566c-6jgv"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Unauthenticated persistent Denial of Service via prototype pollution in
+  the `deep` query parameter"
+description: "A single unauthenticated `GET` request to the Directus items API can
+  crash the Node.js process and keep it down. The `deep` query parameter, when supplied
+  as a JSON string, is parsed and its keys are used to build an object path that is
+  written with a prototype-walking setter, with no validation of the key names. A
+  crafted payload uses inherited built-in method names (rather than `__proto__`, `constructor`,
+  or `prototype`) to corrupt a shared JavaScript built-in. Directus later invokes
+  that built-in in its logging path, which now throws outside any request handler
+  and terminates the server. The instance stays down until it is restarted, and the
+  same request kills it again."
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: "<12.9.1"
+fixed_versions:
+- "12.9.1"
+affected_versions: "All versions before 12.9.1"
+not_impacted: "All versions starting from 12.9.1"
+solution: "Upgrade to version 12.9.1 or above."
+urls:
+- "https://github.com/advisories/GHSA-3422-566c-6jgv"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-3422-566c-6jgv"
+- "https://github.com/LaWebcapsule/d9/pull/527"
+- "https://github.com/LaWebcapsule/d9/commit/88a884a7cad780a01799ff8e3ee5382b26372145"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+uuid: "4d8e4a04-25c2-5256-90a9-87053e977c20"
+cwe_ids:
+- "CWE-937"
+- "CWE-1035"
+- "CWE-1321"

@@ -1,0 +1,39 @@
+---
+identifier: "GHSA-x6rf-prwv-q8pp"
+identifiers:
+- "GHSA-x6rf-prwv-q8pp"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9: Denial of service via image-transform endpoint accepting unvalidated target
+  dimensions"
+description: "Denial of service on `GET /assets/<id>` in Directus. The transform-eligibility
+  check in `AssetsService.getAsset` validates only the source image's stored dimensions
+  against `ASSETS_TRANSFORM_IMAGE_MAX_DIMENSION` (default `6000`). The user-supplied
+  target dimensions in the `width` and `height` query parameters are passed to Sharp's
+  resize operation with no equivalent cap, so a tiny source image can be transformed
+  into a very large raster, materialising a gigabyte-scale RGBA pixel buffer per request.\n\nOn
+  deployments that have configured any of the four `directus_settings` branding-image
+  fields (`project_logo`, `public_background`, `public_foreground`, `public_favicon`),
+  the transform endpoint is reachable by an unauthenticated attacker, because those
+  fields are exempt from the normal access check and their identifiers are disclosed
+  by the unauthenticated `/server/info` endpoint. On other deployments, exploitation
+  requires an authenticated account with `directus_files:read` on at least one image."
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: "<12.0.29"
+fixed_versions:
+- "12.0.29"
+affected_versions: "All versions before 12.0.29"
+not_impacted: "All versions starting from 12.0.29"
+solution: "Upgrade to version 12.0.29 or above."
+urls:
+- "https://github.com/advisories/GHSA-x6rf-prwv-q8pp"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-x6rf-prwv-q8pp"
+- "https://github.com/LaWebcapsule/d9/pull/530"
+- "https://github.com/LaWebcapsule/d9/commit/de68b0bd2e140ddd90725c9572172bbd3dc85aae"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+uuid: "cdfe99ff-99fa-5305-9c40-97d1d7119c9d"
+cwe_ids:
+- "CWE-400"
+- "CWE-405"
+- "CWE-937"
+- "CWE-1035"

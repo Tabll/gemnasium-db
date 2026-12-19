@@ -1,0 +1,48 @@
+---
+identifier: "GHSA-hrpp-p4fc-wwf8"
+identifiers:
+- "GHSA-hrpp-p4fc-wwf8"
+package_slug: "go/github.com/traefik/traefik/v2"
+title: "Traefik: ForwardAuth authentication-server connection reuse allows cross-client
+  NTLM/Negotiate impersonation"
+description: "There is a high severity authentication vulnerability in Traefik's ForwardAuth
+  middleware when the authentication server uses a connection-bound scheme such as
+  NTLM or SPNEGO/Kerberos \"Negotiate\" (for example IIS Windows Authentication).
+  ForwardAuth sends its authentication subrequests through a connection pool shared
+  by every client of the middleware, so an auth-server connection already authenticated
+  by one user can be reused for the subrequest of an unrelated client. An unauthenticated
+  client on a separate frontend connection can then receive a successful authentication
+  response carrying the victim's identity, which Traefik forwards to the backend through
+  `authResponseHeaders`, and access the backend as that user. In Traefik v3.7 the
+  same applies to the external authentication requests issued for the Kubernetes Ingress
+  NGINX provider's `auth-url` annotation.\n\nThis is a distinct issue from GHSA-53qr-784g-cj35,
+  GHSA-qqjf-53cj-pwvv, GHSA-cw35-4q88-3rmp and GHSA-qm9f-w54v-q2qh, which isolated
+  connection-bound authentication on the backend proxy paths only; the fix applies
+  the same per-frontend-connection isolation to the authentication server. Traefik
+  v3.0 through v3.6 are end-of-life and are also affected; they will not receive a
+  fix on their own line, and users on those versions must upgrade to v2.11.60 or v3.7.16."
+date: "2026-11-30"
+pubdate: "2026-11-30"
+affected_range: "<2.11.60"
+fixed_versions:
+- "2.11.60"
+affected_versions: "All versions before 2.11.60"
+not_impacted: "All versions starting from 2.11.60"
+solution: "Upgrade to version 2.11.60 or above."
+urls:
+- "https://github.com/advisories/GHSA-hrpp-p4fc-wwf8"
+- "https://github.com/traefik/traefik/security/advisories/GHSA-hrpp-p4fc-wwf8"
+- "https://github.com/traefik/traefik/pull/14084"
+- "https://github.com/traefik/traefik/pull/14091"
+- "https://github.com/traefik/traefik/commit/02b9251f806c47d5df5e3b9c52e008faf8d25d2f"
+- "https://github.com/traefik/traefik/commit/a0fe11b04a91d183d7c0e1da2ad3340927d9f0de"
+- "https://github.com/traefik/traefik/releases/tag/v2.11.60"
+- "https://github.com/traefik/traefik/releases/tag/v3.7.16"
+- "https://www.vulncheck.com/advisories/traefik-before-2.11.60-and-3.7.16-forwardauth-ntlm-negotiate-identity-leak"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N"
+uuid: "97ae4055-8b15-526f-aa11-7087fba2f3de"
+cwe_ids:
+- "CWE-488"
+- "CWE-937"
+- "CWE-1035"

@@ -1,0 +1,31 @@
+---
+identifier: "GHSA-783c-g97w-mq7q"
+identifiers:
+- "GHSA-783c-g97w-mq7q"
+package_slug: "npm/@wbce-d9/api"
+title: "d9 webhook flow error responses can expose sensitive data"
+description: "> Port of upstream [GHSA-fm3h-p9wm-h74h](https://github.com/advisories/GHSA-fm3h-p9wm-h74h)
+  (CVE-2025-30353). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by
+  #400, released in `@wbce-d9/api` 12.5.11."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.5.11"
+fixed_versions:
+- "12.5.11"
+affected_versions: "All versions before 12.5.11"
+not_impacted: "All versions starting from 12.5.11"
+solution: "Upgrade to version 12.5.11 or above."
+urls:
+- "https://github.com/advisories/GHSA-783c-g97w-mq7q"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-783c-g97w-mq7q"
+- "https://github.com/LaWebcapsule/d9/pull/400"
+- "https://github.com/LaWebcapsule/d9/commit/9ba2f5e287bc36e6d94dbf1c916e6f2daa066f03"
+- "https://github.com/LaWebcapsule/d9/releases/tag/v12.0.19"
+- "https://github.com/advisories/GHSA-fm3h-p9wm-h74h"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
+uuid: "ef49d96d-abcb-51cb-99ae-c9a9708fd7fe"
+cwe_ids:
+- "CWE-200"
+- "CWE-209"
+- "CWE-937"
+- "CWE-1035"

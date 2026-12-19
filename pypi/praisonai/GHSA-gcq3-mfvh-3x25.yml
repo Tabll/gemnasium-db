@@ -17,7 +17,7 @@ description: "PraisonAI Code's agent-compatible `CODE_TOOLS` wrappers keep a glo
   Python API arbitrary file write advisory (`GHSA-hvhp-v2gc-268q`) was fixed by defaulting
   an unset workspace to `os.getcwd()`. The adjacent read and edit paths reached through
   `CODE_TOOLS` still fail open."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: "<4.6.59"
 fixed_versions:
@@ -29,6 +29,11 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-56839"
 - "https://github.com/advisories/GHSA-gcq3-mfvh-3x25"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-gcq3-mfvh-3x25"
+- "https://github.com/MervinPraison/PraisonAI/commit/b4270173d4123fb1ee8910588f0896668ee21b59"
+- "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.59"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3512.yaml"
+- "https://nvd.nist.gov/vuln/detail/cve-2026-56839"
+- "https://pypi.org/project/praisonai"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:N"
 uuid: "4bd9fe75-5d00-4cc1-9edd-869ea2119b00"
 cwe_ids:

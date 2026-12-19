@@ -1,0 +1,33 @@
+---
+identifier: "GHSA-qvr7-q37g-v896"
+identifiers:
+- "GHSA-qvr7-q37g-v896"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Directus Has a Missing Cross-Origin Opener Policy"
+description: "Directus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Opener-Policy`
+  (COOP) HTTP response header. Without this header, a malicious cross-origin window
+  that opens the Directus login page retains the ability to access and manipulate
+  the `window` object of that page. An attacker can exploit this to intercept and
+  redirect the OAuth authorization flow to an attacker-controlled OAuth client, causing
+  the victim to unknowingly grant access to their authentication provider account
+  (e.g. Google, Discord)."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.5.11"
+fixed_versions:
+- "12.5.11"
+affected_versions: "All versions before 12.5.11"
+not_impacted: "All versions starting from 12.5.11"
+solution: "Upgrade to version 12.5.11 or above."
+urls:
+- "https://github.com/advisories/GHSA-qvr7-q37g-v896"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-qvr7-q37g-v896"
+- "https://github.com/LaWebcapsule/d9/pull/413"
+- "https://github.com/LaWebcapsule/d9/commit/5b79c1f3135c5e1bd18ef1d3a7fcbe4e17e9bb6e"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N"
+uuid: "ae254c6a-6a91-5690-bd40-92fd794225c6"
+cwe_ids:
+- "CWE-346"
+- "CWE-693"
+- "CWE-937"
+- "CWE-1035"

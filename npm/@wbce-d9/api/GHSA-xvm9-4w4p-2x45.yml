@@ -1,0 +1,28 @@
+---
+identifier: "GHSA-xvm9-4w4p-2x45"
+identifiers:
+- "GHSA-xvm9-4w4p-2x45"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Directus' exact version number is exposed by the OpenAPI Spec"
+description: "The exact Directus version number is incorrectly being used as OpenAPI
+  Spec version this means that it is being exposed by the `/server/specs/oas` endpoint
+  without authentication."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.6.1"
+fixed_versions:
+- "12.6.1"
+affected_versions: "All versions before 12.6.1"
+not_impacted: "All versions starting from 12.6.1"
+solution: "Upgrade to version 12.6.1 or above."
+urls:
+- "https://github.com/advisories/GHSA-xvm9-4w4p-2x45"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-xvm9-4w4p-2x45"
+- "https://github.com/LaWebcapsule/d9/pull/426"
+- "https://github.com/LaWebcapsule/d9/commit/3a76a3a80f3c4d384d7a99277dca8c2a651e6209"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+uuid: "58c88bf9-1b9c-52bb-b316-072c22881829"
+cwe_ids:
+- "CWE-200"
+- "CWE-937"
+- "CWE-1035"

@@ -1,0 +1,30 @@
+---
+identifier: "GHSA-6ppq-9x26-5r92"
+identifiers:
+- "GHSA-6ppq-9x26-5r92"
+package_slug: "go/github.com/Luzifer/ots"
+title: "OTS Expire override allows creation of non-expiring secrets despite configured
+  maximum TTL"
+description: "OTS allows clients to override the configured secret expiry through
+  the `expire` query parameter on the secret creation endpoint. When a server is configured
+  with a positive `SECRET_EXPIRY` value, sending `expire=0` bypasses the configured
+  maximum TTL and creates a secret without an expiration time."
+date: "2026-12-03"
+pubdate: "2026-12-03"
+affected_range: "<1.21.8"
+fixed_versions:
+- "1.21.8"
+affected_versions: "All versions before 1.21.8"
+not_impacted: "All versions starting from 1.21.8"
+solution: "Upgrade to version 1.21.8 or above."
+urls:
+- "https://github.com/advisories/GHSA-6ppq-9x26-5r92"
+- "https://github.com/Luzifer/ots/security/advisories/GHSA-6ppq-9x26-5r92"
+- "https://github.com/Luzifer/ots/commit/035019e443819919190a0c1e4cd96e2ff33aa754"
+- "https://github.com/Luzifer/ots/releases#release-v1.21.8"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+uuid: "fd66d0a8-d7e2-5986-8c17-ccccc3e6bb3c"
+cwe_ids:
+- "CWE-20"
+- "CWE-937"
+- "CWE-1035"

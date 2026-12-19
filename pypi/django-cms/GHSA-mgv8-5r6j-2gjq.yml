@@ -1,0 +1,36 @@
+---
+identifier: "GHSA-mgv8-5r6j-2gjq"
+identifiers:
+- "GHSA-mgv8-5r6j-2gjq"
+package_slug: "pypi/django-cms"
+title: "django CMS stored XSS in page deletion confirmation allows editor-to-administrator
+  privilege escalation"
+description: "A user with permission to change pages can store HTML in a page's URL
+  path via the **Overwrite URL**\nfield. The page delete confirmation screen renders
+  that value without escaping, so the markup\nexecutes in the browser of any user
+  who opens the confirmation screen for that page — typically an\nadministrator. This
+  allows an ordinary content editor to escalate to administrator."
+date: "2026-12-09"
+pubdate: "2026-12-09"
+affected_range: ">=5.0.0,<5.0.13||>=5.1.0-a.1,<5.1.3"
+fixed_versions:
+- "5.0.13"
+- "5.1.3"
+affected_versions: "All versions starting from 5.0.0 before 5.0.13, all versions starting
+  from 5.1.0-a.1 before 5.1.3"
+not_impacted: "All versions before 5.0.0, all versions starting from 5.0.13 before
+  5.1.0-a.1, all versions starting from 5.1.3"
+solution: "Upgrade to versions 5.0.13, 5.1.3 or above."
+urls:
+- "https://github.com/advisories/GHSA-mgv8-5r6j-2gjq"
+- "https://github.com/django-cms/django-cms/security/advisories/GHSA-mgv8-5r6j-2gjq"
+- "https://github.com/django-cms/django-cms/pull/8888"
+- "https://github.com/django-cms/django-cms/commit/7f6f3a7f2aa602fc8d5d26c0d63feefccdec58b1"
+- "https://github.com/django-cms/django-cms/releases/tag/5.0.13"
+- "https://github.com/django-cms/django-cms/releases/tag/5.1.3"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
+uuid: "916a9e4c-a0e2-5a28-bceb-90ca954358c2"
+cwe_ids:
+- "CWE-79"
+- "CWE-937"
+- "CWE-1035"

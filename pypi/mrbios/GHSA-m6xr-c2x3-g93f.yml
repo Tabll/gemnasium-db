@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-m6xr-c2x3-g93f"
+identifiers:
+- "GHSA-m6xr-c2x3-g93f"
+package_slug: "pypi/mrbios"
+title: "Malicious code in mrbios (PyPI)"
+description: "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign.
+  On 2026-06-08, malicious phantom releases of mrbios were published to PyPI using
+  stolen credentials. The package executes a bundled JavaScript payload (via the Bun
+  runtime) on import that harvests and exfiltrates credentials and attempts self-propagation.
+  This entry is a summary; behavior may not be fully characterized here. See the linked
+  references for detailed analysis and indicators of compromise."
+date: "2026-12-02"
+pubdate: "2026-12-02"
+affected_range: "==0.1.1||==0.1.2"
+fixed_versions: []
+affected_versions: "Version 0.1.1, version 0.1.2"
+not_impacted: ""
+solution: "Unfortunately, there is no solution available yet."
+urls:
+- "https://github.com/advisories/GHSA-m6xr-c2x3-g93f"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/mrbios/PYSEC-2026-594.yaml"
+- "https://inspector.pypi.io/project/mrbios/0.1.2/packages/57/fb/c33c8829af52faa727d93f68688a53322e10e5f617c6b26f86f9c9ad35b9/mrbios-0.1.2-py3-none-any.whl//mrbios-setup.pth"
+- "https://www.endorlabs.com/learn/shai-hulud-hades-wave-hits-six-pypi-bioinformatics-packages"
+- "https://www.stepsecurity.io/blog/the-hades-campaign-pypi-packages"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+uuid: "611c2842-e7b8-575f-92b7-5f0b6f799cc6"
+cwe_ids:
+- "CWE-506"
+- "CWE-937"
+- "CWE-1035"

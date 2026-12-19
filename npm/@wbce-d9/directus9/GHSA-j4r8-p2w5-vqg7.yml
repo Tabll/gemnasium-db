@@ -1,0 +1,36 @@
+---
+identifier: "GHSA-j4r8-p2w5-vqg7"
+identifiers:
+- "GHSA-j4r8-p2w5-vqg7"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9: Update/delete-by-query evaluates filters without read permissions (hidden-field/row
+  oracle)"
+description: "An authenticated user with update (or delete) permission on any collection
+  can filter \"by query\" on fields and rows they have no read permission for. The
+  key-resolution read runs without the caller's accountability, so the response reveals
+  which items matched — a boolean oracle that recovers the exact values of hidden
+  fields and the existence of hidden rows. No update or delete permission is needed:
+  the request is refused with 403 only when at least one item matches, and succeeds
+  when none does, so even an unauthenticated caller gets the same oracle. Confirmed
+  dynamically on an isolated local d9 v12.0.27 (127.0.0.1 only). It corresponds to
+  upstream Directus advisory GHSA-2xcm-7h22-3m66, which is not covered by this repo's
+  upstream-vulnerabilities/ folder."
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: "<12.0.30"
+fixed_versions:
+- "12.0.30"
+affected_versions: "All versions before 12.0.30"
+not_impacted: "All versions starting from 12.0.30"
+solution: "Upgrade to version 12.0.30 or above."
+urls:
+- "https://github.com/advisories/GHSA-j4r8-p2w5-vqg7"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-j4r8-p2w5-vqg7"
+- "https://github.com/LaWebcapsule/d9/pull/534"
+- "https://github.com/LaWebcapsule/d9/commit/eab2e326c6c27b87955b02d491f384545416c3db"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+uuid: "d53011b9-6484-54f0-9b5b-1c10d82f9fd9"
+cwe_ids:
+- "CWE-863"
+- "CWE-937"
+- "CWE-1035"

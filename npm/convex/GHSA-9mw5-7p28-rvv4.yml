@@ -1,0 +1,37 @@
+---
+identifier: "GHSA-9mw5-7p28-rvv4"
+identifiers:
+- "GHSA-9mw5-7p28-rvv4"
+package_slug: "npm/convex"
+title: "Convex CLI improperly validates local deployment backend versions"
+description: "**Fix: upgrade to `convex@1.48.0` or later.**\n\nIn `convex` 1.32.0
+  through 1.47.x, the Convex CLI used the `backendVersion` field of a local deployment's
+  `config.json` without validating it. Since 1.32.0, that file lives inside the project,
+  at `.convex/local/default/config.json`. A crafted value makes the CLI:\n- download
+  an executable from any GitHub release and run it, or\n- recursively delete a directory
+  outside the CLI's cache, such as your home directory.\n\nAn attacker only needs
+  to get you to run Convex CLI commands in a project they control, such as a repository
+  you clone, a template, or a pull request you check out. This affects [local deployments](https://docs.convex.dev/cli/local-deployments),
+  including [anonymous deployments](https://docs.convex.dev/cli/local-deployments#anonymous-development)
+  and [agent mode](https://docs.convex.dev/cli/agent-mode). The code runs with your
+  user's permissions.\n\nConvex cloud deployments and the backend itself are not affected.
+  The bug is only in the CLI on the developer's machine."
+date: "2026-12-14"
+pubdate: "2026-12-14"
+affected_range: ">=1.32.0 <1.48.0"
+fixed_versions:
+- "1.48.0"
+affected_versions: "All versions starting from 1.32.0 before 1.48.0"
+not_impacted: "All versions before 1.32.0, all versions starting from 1.48.0"
+solution: "Upgrade to version 1.48.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-9mw5-7p28-rvv4"
+- "https://github.com/convex/convex-backend/security/advisories/GHSA-9mw5-7p28-rvv4"
+- "https://github.com/convex/convex-backend/commit/6a287a338fa7a581e065e5cbd52c9a3df97062f0"
+cvss_v3: "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+cvss_v4: "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+uuid: "e7525c16-67d4-5d51-942e-d322ef96d554"
+cwe_ids:
+- "CWE-23"
+- "CWE-937"
+- "CWE-1035"

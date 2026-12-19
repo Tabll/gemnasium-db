@@ -13,7 +13,7 @@ description: "`praisonai.bots.HTTPApproval` renders pending tool approval argume
   same request's `/approve/{request_id}/decide` endpoint, causing\n`HTTPApproval`
   to return `approved=True`.\n\nThe local PoV uses a harmless `touch /tmp/prai010
   #` command prefix and stops at\nthe approval decision. It does not execute the command."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=4.5.2,<4.6.59"
 fixed_versions:
@@ -25,6 +25,8 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-56840"
 - "https://github.com/advisories/GHSA-63v4-w882-g4x2"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-63v4-w882-g4x2"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3503.yaml"
+- "https://pypi.org/project/praisonai"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
 uuid: "8375216d-6950-464c-87f6-6ce50ed5c6ed"
 cwe_ids:

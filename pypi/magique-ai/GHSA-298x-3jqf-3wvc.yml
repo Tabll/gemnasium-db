@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-298x-3jqf-3wvc"
+identifiers:
+- "GHSA-298x-3jqf-3wvc"
+package_slug: "pypi/magique-ai"
+title: "Malicious code in magique-ai (PyPI)"
+description: "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign.
+  On 2026-06-08, malicious phantom releases of magique-ai were published to PyPI using
+  stolen credentials. The package executes a bundled JavaScript payload (via the Bun
+  runtime) on import that harvests and exfiltrates credentials and attempts self-propagation.
+  This entry is a summary; behavior may not be fully\ncharacterized here. See the
+  linked references for detailed analysis and indicators of compromise."
+date: "2026-12-02"
+pubdate: "2026-12-02"
+affected_range: "==0.4.4||==0.4.5"
+fixed_versions: []
+affected_versions: "Version 0.4.4, version 0.4.5"
+not_impacted: ""
+solution: "Unfortunately, there is no solution available yet."
+urls:
+- "https://github.com/advisories/GHSA-298x-3jqf-3wvc"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/magique-ai/PYSEC-2026-593.yaml"
+- "https://inspector.pypi.io/project/magique-ai/0.4.5/packages/33/51/f36b85977bd09b12a88aff94531b608659312497c8856b73353603f11405/magique_ai-0.4.5-py3-none-any.whl//magique_ai-setup.pth"
+- "https://www.endorlabs.com/learn/shai-hulud-hades-wave-hits-six-pypi-bioinformatics-packages"
+- "https://www.stepsecurity.io/blog/the-hades-campaign-pypi-packages"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+uuid: "167f1a1b-af61-5077-9159-7b9631ab9ca6"
+cwe_ids:
+- "CWE-506"
+- "CWE-937"
+- "CWE-1035"

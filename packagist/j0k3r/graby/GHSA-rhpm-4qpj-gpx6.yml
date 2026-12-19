@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-rhpm-4qpj-gpx6"
+identifiers:
+- "GHSA-rhpm-4qpj-gpx6"
+package_slug: "packagist/j0k3r/graby"
+title: "Graby: Stored cross-site scripting via ineffective HTML sanitization"
+description: "`Graby::cleanupXss()` (`src/Graby.php:1038-1048`) configures htmLawed
+  with `'deny_attribute' => 'style srcdoc'` (space-separated).\n\nhtmLawed's config
+  parser splits `deny_attribute` on commas only, after first stripping all whitespace.
+  So this value collapses into the single, non-matching token `'stylesrcdoc'`.\n\nNeither
+  `style` nor `srcdoc` is ever added to htmLawed's deny-list. Both attributes survive
+  `safe` mode completely unfiltered."
+date: "2026-12-17"
+pubdate: "2026-12-17"
+affected_range: "<2.5.2"
+fixed_versions:
+- "2.5.2"
+affected_versions: "All versions before 2.5.2"
+not_impacted: "All versions starting from 2.5.2"
+solution: "Upgrade to version 2.5.2 or above."
+urls:
+- "https://github.com/advisories/GHSA-rhpm-4qpj-gpx6"
+- "https://github.com/j0k3r/graby/security/advisories/GHSA-3h6j-9x8m-rg3g"
+- "https://github.com/j0k3r/graby/security/advisories/GHSA-rhpm-4qpj-gpx6"
+- "https://github.com/j0k3r/graby/commit/644cde60b773fa6ea75d4f0f291c5c22cd15e435"
+- "https://github.com/j0k3r/graby/releases/tag/2.5.2"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+uuid: "212eb3b0-5a43-5ee1-8260-8e97149f6ca9"
+cwe_ids:
+- "CWE-79"
+- "CWE-937"
+- "CWE-1035"

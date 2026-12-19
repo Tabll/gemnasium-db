@@ -1,0 +1,29 @@
+---
+identifier: "GHSA-776f-wxg7-434f"
+identifiers:
+- "GHSA-776f-wxg7-434f"
+package_slug: "npm/@wbce-d9/api"
+title: "d9: Directus Vulnerable to User Enumeration via Password Reset Timing Attack"
+description: "A timing-based user enumeration vulnerability exists in the password
+  reset functionality. When an invalid reset_url parameter is provided, the response
+  time differs by approximately 500ms between existing and non-existing users, enabling
+  reliable user enumeration."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.7.0"
+fixed_versions:
+- "12.7.0"
+affected_versions: "All versions before 12.7.0"
+not_impacted: "All versions starting from 12.7.0"
+solution: "Upgrade to version 12.7.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-776f-wxg7-434f"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-776f-wxg7-434f"
+- "https://github.com/LaWebcapsule/d9/pull/437"
+- "https://github.com/LaWebcapsule/d9/commit/a6ec87c3b5057b5616a611169020f9ebdb1348d8"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+uuid: "8c383a86-0f78-5d38-9ba5-a1e5c5579a26"
+cwe_ids:
+- "CWE-203"
+- "CWE-937"
+- "CWE-1035"

@@ -1,0 +1,35 @@
+---
+identifier: "GHSA-8fq9-3c25-x53p"
+identifiers:
+- "GHSA-8fq9-3c25-x53p"
+package_slug: "npm/@wbce-d9/directus9"
+title: "d9: Quadratic permission-rule growth in batch writes exhausts the database
+  connection pool (denial of service)"
+description: "AuthorizationService.validatePayload writes the validation rules it
+  builds back into the permission object of the request's accountability. Every item
+  of a batch write reuses that object, so item k is validated against a rule nested
+  k levels deep and validating N items costs O(N²). A batch of 2,000 small items keeps
+  one database connection for about 70 seconds instead of 6. About ten such requests
+  at once — the default connection-pool size — make every other database-backed request,
+  including logins, time out. Any role with create (or update) permission on a collection
+  with a required field or a field validation rule can do it; with public create permission,
+  no account is needed."
+date: "2026-12-11"
+pubdate: "2026-12-11"
+affected_range: "<12.0.30"
+fixed_versions:
+- "12.0.30"
+affected_versions: "All versions before 12.0.30"
+not_impacted: "All versions starting from 12.0.30"
+solution: "Upgrade to version 12.0.30 or above."
+urls:
+- "https://github.com/advisories/GHSA-8fq9-3c25-x53p"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-8fq9-3c25-x53p"
+- "https://github.com/LaWebcapsule/d9/pull/539"
+- "https://github.com/LaWebcapsule/d9/commit/dc3b3cb4f4f08034a9005e2935f5e2be44981f6a"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+uuid: "2df4d84a-5f5b-59e2-9767-86e194b6bb7a"
+cwe_ids:
+- "CWE-407"
+- "CWE-937"
+- "CWE-1035"

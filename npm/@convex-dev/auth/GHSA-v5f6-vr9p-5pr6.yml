@@ -1,0 +1,33 @@
+---
+identifier: "GHSA-v5f6-vr9p-5pr6"
+identifiers:
+- "GHSA-v5f6-vr9p-5pr6"
+package_slug: "npm/@convex-dev/auth"
+title: "Convex Auth v1: Account takeover with phone sign-in"
+description: "In `@convex-dev/auth` before 0.0.99, an unauthenticated attacker can
+  take over existing user accounts in apps that use a phone (SMS) sign-in provider.\n\nConvex
+  rolled out a temporary server-side fix to all Convex cloud deployments that applies
+  the fix at runtime. Self-hosted and local deployments do not receive it.\n\n**Convex
+  strongly recommends that all users of Convex Auth v1 update to `@convex-dev/auth@0.0.99`
+  (or newer).**"
+date: "2026-12-14"
+pubdate: "2026-12-14"
+affected_range: "<0.0.99"
+fixed_versions:
+- "0.0.99"
+affected_versions: "All versions before 0.0.99"
+not_impacted: "All versions starting from 0.0.99"
+solution: "Upgrade to version 0.0.99 or above."
+urls:
+- "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6"
+- "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6"
+- "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121"
+- "https://github.com/convex/convex-auth/commit/a0474d3b8fa2757fb2c24915603e65aaea94c88a"
+- "https://github.com/convex/convex-auth/releases/tag/v0.0.99"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+uuid: "5d143833-256c-5d56-b979-da9becf66884"
+cwe_ids:
+- "CWE-287"
+- "CWE-937"
+- "CWE-1035"

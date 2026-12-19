@@ -14,7 +14,7 @@ description: "PraisonAI recipe execution blocks default-denied dangerous tools u
   but reaches the\nexecution engine through `recipe.run_stream()` with\n`allow_dangerous_tools=False`.\n\nThe
   local PoV uses a harmless `printf` canary, explicitly unsets\n`PRAISONAI_AUTO_APPROVE`,
   and avoids network access."
-date: "2026-07-20"
+date: "2026-12-19"
 pubdate: "2026-06-18"
 affected_range: ">=4.5.87,<4.6.59"
 fixed_versions:
@@ -26,6 +26,8 @@ urls:
 - "https://nvd.nist.gov/vuln/detail/CVE-2026-56838"
 - "https://github.com/advisories/GHSA-v847-hxxw-3pxg"
 - "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-v847-hxxw-3pxg"
+- "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3520.yaml"
+- "https://pypi.org/project/praisonai"
 cvss_v3: "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
 uuid: "f704e6f9-9744-458e-a72e-0e4545cf9f1b"
 cwe_ids:

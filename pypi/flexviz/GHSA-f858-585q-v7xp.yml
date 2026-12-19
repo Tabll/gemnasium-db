@@ -1,0 +1,41 @@
+---
+identifier: "GHSA-f858-585q-v7xp"
+identifiers:
+- "GHSA-f858-585q-v7xp"
+package_slug: "pypi/flexviz"
+title: "FlexViz: Cross-site scripting through a map style in a shared or imported
+  dashboard spec"
+description: "FlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl
+  4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can
+  let an HTML event handler through.\n\nFlexViz passes the layout of each figure in
+  a spec to Plotly unchanged. A crafted spec with a map figure can set an inline map
+  style whose source attribution holds HTML. When a person opens such a spec, for
+  example through a `/view` share URL or the Import button, script runs in their browser
+  on the origin of the FlexViz server. No click is necessary.\n\nThe FlexViz server
+  has no authentication. So the script can query the data sources registered on that
+  server and send the results elsewhere. The attacker only needs the victim to open
+  a link to a FlexViz server that the victim can reach, also on localhost or a trusted
+  network."
+date: "2026-12-01"
+pubdate: "2026-12-01"
+affected_range: ">=0.1.0-b.1,<0.1.0-b.5"
+fixed_versions:
+- "0.1.0-b.5"
+affected_versions: "All versions starting from 0.1.0-b.1 before 0.1.0-b.5"
+not_impacted: "All versions before 0.1.0-b.1, all versions starting from 0.1.0-b.5"
+solution: "Upgrade to version 0.1.0-b.5 or above."
+urls:
+- "https://github.com/advisories/GHSA-f858-585q-v7xp"
+- "https://github.com/flex-analytics/flexviz/security/advisories/GHSA-f858-585q-v7xp"
+- "https://github.com/maplibre/maplibre-gl-js/security/advisories/GHSA-jrc7-96c5-q579"
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-85061"
+- "https://github.com/flex-analytics/flexviz/pull/105"
+- "https://github.com/flex-analytics/flexviz/commit/7476be755794e30ab0b40bebf3c84d8c37ab835d"
+- "https://github.com/flex-analytics/flexviz/releases/tag/v0.1.0b5"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N"
+uuid: "d280c519-aa5c-55c0-bdb4-d0b554bef848"
+cwe_ids:
+- "CWE-79"
+- "CWE-937"
+- "CWE-1035"
+- "CWE-1395"

@@ -1,0 +1,35 @@
+---
+identifier: "GHSA-3jf7-33vc-hgf4"
+identifiers:
+- "GHSA-3jf7-33vc-hgf4"
+package_slug: "npm/network-ai"
+title: "network-ai: APSAdapter fail-open signature verification enables privilege
+  escalation"
+description: "`APSAdapter` in `network-ai` initialises with a `verificationMode` of
+  `'local'` by default. When no custom `verifySignature` callback is provided, the
+  built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty
+  string** as a valid cryptographic signature. An unauthenticated network attacker
+  can submit a forged APS delegation payload carrying an arbitrary `scope` (e.g. `shell:exec`)
+  and a single-character `signature`, bypass signature verification entirely, and
+  obtain a signed `SHELL_EXEC` permission-grant token from `AuthGuardian`. This constitutes
+  a complete privilege-escalation path with no authentication requirement at the adapter
+  layer."
+date: "2026-12-15"
+pubdate: "2026-12-15"
+affected_range: "<5.13.4"
+fixed_versions:
+- "5.13.4"
+affected_versions: "All versions before 5.13.4"
+not_impacted: "All versions starting from 5.13.4"
+solution: "Upgrade to version 5.13.4 or above."
+urls:
+- "https://github.com/advisories/GHSA-3jf7-33vc-hgf4"
+- "https://github.com/Jovancoding/Network-AI/security/advisories/GHSA-3jf7-33vc-hgf4"
+- "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11"
+- "https://github.com/Jovancoding/Network-AI/releases/tag/v5.13.4"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L"
+uuid: "356341d3-4980-5dc3-8b00-bdcb01771231"
+cwe_ids:
+- "CWE-347"
+- "CWE-937"
+- "CWE-1035"

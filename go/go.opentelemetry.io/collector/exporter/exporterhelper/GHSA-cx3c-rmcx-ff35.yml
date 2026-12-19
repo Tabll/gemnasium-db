@@ -1,0 +1,37 @@
+---
+identifier: "GHSA-cx3c-rmcx-ff35"
+identifiers:
+- "GHSA-cx3c-rmcx-ff35"
+package_slug: "go/go.opentelemetry.io/collector/exporter/exporterhelper"
+title: "OpenTelemetry Collector: exporterhelper metadata partition-key collisions
+  allow cross-tenant telemetry mixture"
+description: "The exporter queue-batching code builds its per-tenant partition key
+  without clear boundaries between values. Two different sets of client metadata can
+  therefore produce the same key. Their telemetry is then batched together and exported
+  under the first request's metadata. This can misattribute telemetry data across
+  tenants.\n\nUsers are only affected if their collector config has **all** of the
+  following:\n\n- An exporter with `sending_queue` enabled and `sending_queue::batch::partition::metadata_keys`
+  set to **two or more** keys (batching and `metadata_keys` are both off by default).\n-
+  A receiver with `include_metadata: true`, so client metadata reaches the exporter.\n-
+  Clients that can send multi-valued headers or metadata for those keys."
+date: "2026-12-01"
+pubdate: "2026-12-01"
+affected_range: ">=0.147.0 <0.164.0"
+fixed_versions:
+- "0.164.0"
+affected_versions: "All versions starting from 0.147.0 before 0.164.0"
+not_impacted: "All versions before 0.147.0, all versions starting from 0.164.0"
+solution: "Upgrade to version 0.164.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-cx3c-rmcx-ff35"
+- "https://github.com/open-telemetry/opentelemetry-collector/security/advisories/GHSA-cx3c-rmcx-ff35"
+- "https://github.com/open-telemetry/opentelemetry-collector/pull/14139"
+- "https://github.com/open-telemetry/opentelemetry-collector/commit/24210a76696065012d05a501262c9d91ca19eb48"
+- "https://github.com/open-telemetry/opentelemetry-collector/commit/fd8963df2ad6d95afdad68b96f3f17db94d5fa6d"
+- "https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.164.0"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:H/A:N"
+uuid: "a31864fe-f8b8-5917-990c-cc053eb5e327"
+cwe_ids:
+- "CWE-172"
+- "CWE-937"
+- "CWE-1035"

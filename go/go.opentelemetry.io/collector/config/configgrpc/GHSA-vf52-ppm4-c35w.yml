@@ -1,0 +1,40 @@
+---
+identifier: "GHSA-vf52-ppm4-c35w"
+identifiers:
+- "GHSA-vf52-ppm4-c35w"
+package_slug: "go/go.opentelemetry.io/collector/config/configgrpc"
+title: "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory
+  exhaustion"
+description: "The OTLP/HTTP and OTLP/gRPC receive paths decode zstd-compressed requests
+  without limiting the decoder's history window. A sender declares that window in
+  a single header byte, and the decoder allocates it before producing any output.
+  A tiny (about 10-byte) request can therefore make the collector allocate about 0.5
+  GiB of memory. Repeated requests can exhaust memory and crash the collector. No
+  credentials are required on gRPC, even when receiver authentication is configured;
+  HTTP requires passing authentication when enabled.\n\nUsers are only affected if
+  their application collector config includes a component that serves requests through
+  `confighttp` or `configgrpc`, such as an `otlp` receiver with the `http` or `grpc`
+  protocol. For HTTP, zstd must be among the accepted `compression_algorithms`, which
+  it is by default (`[\"\", \"gzip\", \"zstd\", \"zlib\", \"snappy\", \"deflate\",
+  \"lz4\"]`). For gRPC, zstd is always offered by the server."
+date: "2026-12-02"
+pubdate: "2026-12-02"
+affected_range: "<1.71.0"
+fixed_versions:
+- "1.71.0"
+affected_versions: "All versions before 1.71.0"
+not_impacted: "All versions starting from 1.71.0"
+solution: "Upgrade to version 1.71.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-vf52-ppm4-c35w"
+- "https://github.com/open-telemetry/opentelemetry-collector/security/advisories/GHSA-vf52-ppm4-c35w"
+- "https://github.com/open-telemetry/opentelemetry-collector/issues/16280"
+- "https://github.com/open-telemetry/opentelemetry-collector/pull/16281"
+- "https://github.com/open-telemetry/opentelemetry-collector/commit/2583302d78e19c4cf7fda45b664ea55cdf39a735"
+- "https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.165.0"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+uuid: "58355b18-f49f-5df0-8a51-ff8f32293289"
+cwe_ids:
+- "CWE-789"
+- "CWE-937"
+- "CWE-1035"

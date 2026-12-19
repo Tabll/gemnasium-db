@@ -1,0 +1,35 @@
+---
+identifier: "GHSA-qgpj-xrc4-vf62"
+identifiers:
+- "GHSA-qgpj-xrc4-vf62"
+package_slug: "npm/@wbce-d9/api"
+title: "d9 exposes GraphQL schema metadata when introspection is disabled"
+description: "When `GRAPHQL_INTROSPECTION=false` is configured, Directus correctly
+  blocks standard GraphQL introspection queries (`__schema`, `__type`). However, the
+  `server_specs_graphql` resolver on the `/graphql/system` endpoint returns an equivalent
+  SDL representation of the schema and was not subject to the same restriction. This
+  allowed the introspection control to be bypassed, exposing schema structure (collection
+  names, field names, types, and relationships) to unauthenticated users at the public
+  permission level, and to authenticated users at their permitted permission level."
+date: "2026-12-08"
+pubdate: "2026-12-08"
+affected_range: "<12.7.0"
+fixed_versions:
+- "12.7.0"
+affected_versions: "All versions before 12.7.0"
+not_impacted: "All versions starting from 12.7.0"
+solution: "Upgrade to version 12.7.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-qgpj-xrc4-vf62"
+- "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-qgpj-xrc4-vf62"
+- "https://github.com/LaWebcapsule/d9/pull/441"
+- "https://github.com/LaWebcapsule/d9/commit/4e869043bb2c092d5aa0d6e893407f79fe5663d0"
+- "https://github.com/LaWebcapsule/d9/releases/tag/v12.0.22"
+- "https://github.com/advisories/GHSA-wxwm-3fxv-mrvx"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+uuid: "af49bc4c-1be4-5fc1-b945-e2486367693e"
+cwe_ids:
+- "CWE-200"
+- "CWE-862"
+- "CWE-937"
+- "CWE-1035"
