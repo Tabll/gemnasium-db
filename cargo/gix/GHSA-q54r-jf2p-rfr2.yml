@@ -17,13 +17,13 @@ description: "In the `gix` crate, `Cache::protect_options()` in `gix/src/config/
   = false`, disabling the `.git` path-confusion checks that run during checkout, index
   creation, merge, and tree editing. On case-insensitive filesystems this lets crafted
   tree entries resolve to the `.git` directory and overwrite hooks or config."
-date: "2026-10-23"
+date: "2026-12-21"
 pubdate: "2026-10-23"
-affected_range: ">=0.88.0 <0.90.0"
+affected_range: ">=0.63.0 <0.90.0"
 fixed_versions:
 - "0.90.0"
-affected_versions: "All versions starting from 0.88.0 before 0.90.0"
-not_impacted: "All versions before 0.88.0, all versions starting from 0.90.0"
+affected_versions: "All versions starting from 0.63.0 before 0.90.0"
+not_impacted: "All versions before 0.63.0, all versions starting from 0.90.0"
 solution: "Upgrade to version 0.90.0 or above."
 urls:
 - "https://github.com/advisories/GHSA-q54r-jf2p-rfr2"
