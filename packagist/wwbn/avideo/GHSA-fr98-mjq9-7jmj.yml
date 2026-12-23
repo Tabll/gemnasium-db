@@ -14,7 +14,7 @@ description: "AVideo's encoder download-by-URL flow was hardened for SSRF (CVE-2
   `downloadURL=http://attacker/x.mp4`, have the attacker server return\na `302` to
   an internal address (failing the pinned attempt), and the unpinned retry follows
   the redirect to the\ninternal target. Present in the latest master."
-date: "2026-12-17"
+date: "2026-12-22"
 pubdate: "2026-12-17"
 affected_range: "<29.1.0"
 fixed_versions:
@@ -31,6 +31,7 @@ urls:
 - "https://github.com/WWBN/AVideo/commit/3d681ce322d4c522dbc073718087987f014576f9"
 - "https://github.com/WWBN/AVideo/commit/5d074825ae410bef426de67cdb0d9409a0ccfc72"
 - "https://github.com/WWBN/AVideo/commit/d67d956b28f0c5f1bdf5ddce49bb07d6a6cfeb9c"
+- "https://github.com/WWBN/AVideo/releases/tag/v29.1.0"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
 uuid: "69edd4a4-d0bf-59a4-9a3b-e299f581a0f4"
 cwe_ids:

@@ -9,7 +9,7 @@ description: "Due to a CORS misconfiguration and session validation issue, an at
   resulting in remote code execution in the openwebui instance. The openwebui application
   runs as root in Docker container's default setup, which allows for complete compromise
   of the container."
-date: "2026-05-11"
+date: "2026-12-22"
 pubdate: "2026-05-11"
 affected_range: "<0.3.33"
 fixed_versions:

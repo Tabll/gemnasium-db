@@ -13,13 +13,13 @@ description: "Coraza fails to inspect URL-encoded form bodies when their valid `
   **Medium**. Current OWASP CRS includes rule `901340`, which forces fallback inspection
   and mitigates this path; this report does not claim a bypass of an unmodified current
   CRS ruleset"
-date: "2026-10-08"
+date: "2026-12-22"
 pubdate: "2026-10-08"
-affected_range: ">=3.0.4 <3.8.1"
+affected_range: "<3.8.1"
 fixed_versions:
 - "3.8.1"
-affected_versions: "All versions starting from 3.0.4 before 3.8.1"
-not_impacted: "All versions before 3.0.4, all versions starting from 3.8.1"
+affected_versions: "All versions before 3.8.1"
+not_impacted: "All versions starting from 3.8.1"
 solution: "Upgrade to version 3.8.1 or above."
 urls:
 - "https://github.com/advisories/GHSA-w253-m66g-rx24"
