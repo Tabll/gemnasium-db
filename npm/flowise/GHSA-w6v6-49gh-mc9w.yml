@@ -1,6 +1,7 @@
 ---
 identifier: "GHSA-w6v6-49gh-mc9w"
 identifiers:
+- "CVE-2026-56273"
 - "GHSA-w6v6-49gh-mc9w"
 package_slug: "npm/flowise"
 title: "Flowise: Path Traversal in Vector Store basePath"
@@ -9,7 +10,7 @@ description: "The Faiss and SimpleStore (LlamaIndex) vector store implementation
   filesystem write operations without any sanitization. An authenticated attacker
   can exploit this to write vector store data to arbitrary locations on the server
   filesystem."
-date: "2026-04-16"
+date: "2026-12-23"
 pubdate: "2026-04-16"
 affected_range: "<3.1.0"
 fixed_versions:
@@ -18,8 +19,13 @@ affected_versions: "All versions before 3.1.0"
 not_impacted: "All versions starting from 3.1.0"
 solution: "Upgrade to version 3.1.0 or above."
 urls:
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-56273"
 - "https://github.com/advisories/GHSA-w6v6-49gh-mc9w"
 - "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-w6v6-49gh-mc9w"
+- "https://github.com/FlowiseAI/Flowise/pull/5729"
+- "https://github.com/FlowiseAI/Flowise/commit/0140ba4a3dbb3edade37b4f5de4346fb47a62a0d"
+- "https://github.com/FlowiseAI/Flowise/releases/tag/flowise%403.1.0"
+- "https://www.vulncheck.com/advisories/flowise-path-traversal-in-vector-store-basepath-parameter"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:N"
 cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:H/SA:N"
 uuid: "8ab892d8-c262-44cd-8cc2-8647951725d3"

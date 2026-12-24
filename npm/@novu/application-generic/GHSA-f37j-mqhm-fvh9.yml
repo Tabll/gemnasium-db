@@ -1,0 +1,37 @@
+---
+identifier: "GHSA-f37j-mqhm-fvh9"
+identifiers:
+- "GHSA-f37j-mqhm-fvh9"
+package_slug: "npm/@novu/application-generic"
+title: "Novu: Environment-scoped API keys can read sibling-environment workflows"
+description: "An environment-scoped API key can read a workflow that belongs to a
+  different environment in the same organization by passing that environment's id
+  in a query parameter. The workflow read path checks only that the environment belongs
+  to the caller's organization, and does not apply the environment-scope guard that
+  the integrations endpoints enforce. So a Development key can read a Production workflow's
+  full configuration. The 3.17.0 hardening added that guard to integrations, environment
+  variables, and environments, but the workflows read and the environments diff were
+  missed. Confirmed at runtime on 3.17.0."
+date: "2026-12-23"
+pubdate: "2026-12-23"
+affected_range: "<=0.24.2"
+fixed_versions: []
+affected_versions: "All versions up to 0.24.2"
+not_impacted: ""
+solution: "Unfortunately, there is no solution available yet."
+urls:
+- "https://github.com/advisories/GHSA-f37j-mqhm-fvh9"
+- "https://github.com/novuhq/novu/security/advisories/GHSA-f37j-mqhm-fvh9"
+- "https://github.com/novuhq/novu/blob/v3.17.0/apps/api/src/app/environments-v2/services/environment-validation.service.ts"
+- "https://github.com/novuhq/novu/blob/v3.17.0/apps/api/src/app/integrations/integrations.controller.ts"
+- "https://github.com/novuhq/novu/blob/v3.17.0/apps/api/src/app/workflows-v2/workflow.controller.ts"
+- "https://github.com/novuhq/novu/blob/v3.17.0/libs/application-generic/src/usecases/get-workflow/get-workflow.usecase.ts"
+- "https://github.com/novuhq/novu/blob/v3.18.0/libs/application-generic/src/usecases/get-workflow/get-workflow.usecase.ts"
+- "https://github.com/novuhq/novu/releases/tag/v3.18.0"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+uuid: "c25afea5-9d04-5711-baba-ce5ae446eeb9"
+cwe_ids:
+- "CWE-639"
+- "CWE-863"
+- "CWE-937"
+- "CWE-1035"
