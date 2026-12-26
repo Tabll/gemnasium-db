@@ -8,13 +8,13 @@ package_slug: "pypi/tkvideoplayer"
 title: "tkvideo has a memory issue in playing videos"
 description: "Huge memory consumption even when playing small files. This issue has
   been patched in 2.0.0. Please upgrade to version 2.0.0 or above."
-date: "2022-05-03"
+date: "2026-12-22"
 pubdate: "2022-05-03"
-affected_range: "<1.3.0"
+affected_range: "<2.0.0"
 fixed_versions:
 - "2.0.0"
-affected_versions: "All versions before 1.3.0"
-not_impacted: "All versions starting from 1.3.0"
+affected_versions: "All versions before 2.0.0"
+not_impacted: "All versions starting from 2.0.0"
 solution: "Upgrade to version 2.0.0 or above."
 urls:
 - "https://github.com/PaulleDemon/tkVideoPlayer/security/advisories/GHSA-jmhj-vh4q-hhmq"

@@ -1,18 +1,22 @@
 ---
 identifier: "GMS-2015-58"
 package_slug: "gem/sidekiq-pro"
-title: "Typosquatting"
-description: "This is a malicious package. You may want to install sidekiq."
-date: "2015-05-01"
+title: "Cross-site Scripting (XSS) in batch error data"
+description: "Sidekiq Pro does not escape batch error data in the Web UI, which allows
+  Cross-site Scripting (XSS)."
+date: "2026-12-24"
 pubdate: "2015-05-01"
-affected_range: ">=0"
-fixed_versions: []
+affected_range: "<2.0.2"
+fixed_versions:
+- "2.0.2"
 affected_versions: "All versions before 2.0.2"
-not_impacted: ""
-solution: "Do not install this package."
-urls: []
+not_impacted: "All versions starting from 2.0.2"
+solution: "Upgrade to version 2.0.2 or above."
+urls:
+- "https://github.com/sidekiq/sidekiq/blob/main/Pro-Changes.md#202"
 cwe_ids:
 - "CWE-1035"
+- "CWE-79"
 - "CWE-937"
 uuid: "70f8603c-3cb1-444f-a953-2978bdc20205"
 identifiers:
