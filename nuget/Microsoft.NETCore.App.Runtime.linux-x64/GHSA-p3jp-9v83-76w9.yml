@@ -12,7 +12,7 @@ description: "A buffer overflow vulnerability exists in the Brotli decompression
   Brotli data in their default configurations. Applications are exposed when they
   enable Brotli decompression or explicitly use Brotli decompression APIs to process
   attacker-controlled data, as described below. .NET Framework is not affected."
-date: "2026-11-03"
+date: "2026-12-29"
 pubdate: "2026-11-03"
 affected_range: "[8.0.0,8.0.33),[9.0.0,9.0.22),[10.0.0,10.0.14),[11.0.0-preview.1,11.0.0-rc.3.26522.148)"
 fixed_versions:
@@ -34,6 +34,7 @@ urls:
 - "https://github.com/dotnet/runtime/issues/136446"
 - "https://github.com/dotnet/runtime/pull/136471"
 - "https://github.com/dotnet/runtime/commit/f3d8b2f230bc7c9899df6eef2d41e2748107cffa"
+- "https://nvd.nist.gov/vuln/detail/cve-2026-111497"
 cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
 uuid: "17464941-53e6-5c60-ad9c-18c8ab4441d3"
 cwe_ids:

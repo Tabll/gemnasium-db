@@ -12,7 +12,7 @@ description: "In the OCI Distribution Specification version 1.0.0 and prior and 
   pulls of the same ambiguous document (with the same digest), the document may be
   interpreted differently, meaning that the digest alone is insufficient to unambiguously
   identify the content of the image."
-date: "2024-07-05"
+date: "2026-12-30"
 pubdate: "2024-06-10"
 affected_range: "<20.10.11"
 fixed_versions:
@@ -23,6 +23,8 @@ solution: "Upgrade to version 20.10.11 or above."
 urls:
 - "https://github.com/advisories/GHSA-xmmx-7jpf-fx42"
 - "https://github.com/moby/moby/security/advisories/GHSA-xmmx-7jpf-fx42"
+- "https://docs.docker.com/engine/release-notes/20.10/#201011"
+- "https://github.com/moby/moby/releases/tag/v20.10.11"
 uuid: "c3306409-722c-4087-aca0-2d67166b8f55"
 cwe_ids:
 - "CWE-937"

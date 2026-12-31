@@ -1,0 +1,40 @@
+---
+identifier: "GHSA-x524-jrqf-vwq6"
+identifiers:
+- "GHSA-x524-jrqf-vwq6"
+package_slug: "maven/com.aayushatharva.brotli4j/native-linux-x86_64"
+title: "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)"
+description: "Brotli4j bundles its own native build of the Brotli C library. Every
+  release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0.
+  All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted
+  compressed stream can corrupt memory in the process that decodes it. Upstream rates
+  this as critical and states it can lead to remote code execution.\n\nAny code path
+  that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInputStream,
+  BrotliDecoderChannel and DecoderJNI. Typical entry points are HTTP servers and clients
+  that handle Content-Encoding: br through Netty or Apache HttpClient, and anything
+  that parses untrusted files containing Brotli streams. The encoder is not affected.\n\nPatching
+  the operating system's libbrotli does not help, because Brotli4j loads the copy
+  bundled in the native-* jars. Java's memory safety does not help either, because
+  the decoder runs in native code through JNI."
+date: "2026-12-29"
+pubdate: "2026-12-29"
+affected_range: "[,1.24.0)"
+fixed_versions:
+- "1.24.0"
+affected_versions: "All versions before 1.24.0"
+not_impacted: "All versions starting from 1.24.0"
+solution: "Upgrade to version 1.24.0 or above."
+urls:
+- "https://github.com/advisories/GHSA-x524-jrqf-vwq6"
+- "https://github.com/hyperxpro/Brotli4j/security/advisories/GHSA-x524-jrqf-vwq6"
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
+- "https://github.com/hyperxpro/Brotli4j/pull/273"
+- "https://github.com/google/brotli/commit/b418fa81"
+- "https://github.com/google/brotli/releases/tag/v1.2.1"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+uuid: "c2f25345-9fb8-5ace-abfa-056248a006be"
+cwe_ids:
+- "CWE-787"
+- "CWE-937"
+- "CWE-1035"

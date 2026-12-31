@@ -1,0 +1,50 @@
+---
+identifier: "GHSA-h42g-x9f9-rgvr"
+identifiers:
+- "CVE-2026-161211"
+- "GHSA-h42g-x9f9-rgvr"
+package_slug: "npm/vnu-jar"
+title: "Validator has remote code execution in the checker service through request-supplied
+  schemas"
+description: "When the checker runs as a web service — `nu.validator.servlet.Main`,
+  `vnu.war`, or the Docker image — an unauthenticated request can run arbitrary commands
+  on the server, as the user the checker runs as. It can also read any file that user
+  can read.\n\nThe service’s `schema` and `preset` request parameters took arbitrary
+  schema URLs, `data:` URLs included, and the checker fetched and compiled any schema
+  named that way. A Schematron schema got compiled to XSLT and run by the bundled
+  Saxon 9.1, which has reflexive Java extension functions enabled — so XPath expressions
+  in the schema could call any Java method, `java.lang.Runtime.exec()` included. And
+  calls to `unparsed-text()` in such a schema could read local files, since Saxon
+  resolves them without the URI resolver the checker installs.\n\nThe Java calls need
+  a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that
+  `vnu.jar`, `vnu.war`, the `vnu-jar` npm package, and the Docker image bundle, or
+  Saxon-PE or Saxon-EE. With the `nu.validator:validator` Maven artifact and the Saxon-HE
+  version its POM declares, Saxon refuses them — but `unparsed-text()` still reads
+  local files there.\n\nThe command-line checker (`vnu`, or `java -jar vnu.jar`) isn’t
+  affected by itself: Its `--schema` option takes schemas from the person running
+  it. But a service that hands untrusted schema URLs to the CLI, or to `SimpleDocumentValidator`,
+  is affected the same way."
+date: "2026-12-30"
+pubdate: "2026-12-28"
+affected_range: "<26.12.22"
+fixed_versions:
+- "26.12.22"
+affected_versions: "All versions before 26.12.22"
+not_impacted: "All versions starting from 26.12.22"
+solution: "Upgrade to version 26.12.22 or above."
+urls:
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+- "https://github.com/advisories/GHSA-h42g-x9f9-rgvr"
+- "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+- "https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1"
+- "https://github.com/validator/validator/commit/d604c23c94a5430b094d41c2497657cb58ce3671"
+- "https://github.com/validator/validator/commit/f180e4c48fecf49e4d19f5d87a5f93d16fc4abba"
+- "https://github.com/validator/validator/releases/tag/26.12.22"
+- "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-161211"
+cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+uuid: "0e14d64f-2fb0-5852-bbea-83b9bdb0f757"
+cwe_ids:
+- "CWE-73"
+- "CWE-94"
+- "CWE-937"
+- "CWE-1035"

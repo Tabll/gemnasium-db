@@ -1,0 +1,59 @@
+---
+identifier: "GHSA-jc59-wq3q-r794"
+identifiers:
+- "GHSA-jc59-wq3q-r794"
+package_slug: "npm/mux"
+title: "@coder/xum and mux have nauthenticated request bodies and server responses
+  reach the Node.js Brotli decoder (CVE-2026-111497)"
+description: "This advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497,
+  an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable
+  code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux`
+  Docker image and the desktop app bundle an affected Node.js, and Xum passes data
+  from the network to that decoder on two paths.\n\n**Request bodies.** `src/node/orpc/server.ts`
+  registers `express.json()` and `express.urlencoded()` as global middleware ahead
+  of authentication. With Express 5 and body-parser 2, these parsers decompress request
+  bodies according to the `Content-Encoding` header, including Brotli (`br`). Any
+  unauthenticated request with a JSON or form body and `Content-Encoding: br` is passed
+  through the Node.js Brotli decoder before Xum checks credentials. All three products
+  run this server: `xum server` from npm, the Docker image (on `0.0.0.0:3000`), and
+  the desktop app (on `127.0.0.1`).\n\n**Responses.** Xum connects to MCP servers,
+  OAuth endpoints and model provider base URLs with Node.js `fetch`, which decodes
+  a `Content-Encoding: br` response through the same decoder. A malicious or compromised
+  server can answer with crafted Brotli data. This path exists in every product, but
+  only the desktop app cannot close it with a Node.js upgrade: it runs on Electron
+  44.5.1, which bundles Node.js 24.21.0.\n\nA crafted Brotli stream can corrupt decoder
+  memory and may lead to code execution.\n\nIn 0.31.0 and earlier, the Docker image
+  bundles an affected Node.js (0.31.0 ships Node.js 22.23.3).\n\n> **Note:** The desktop
+  app binds its server to `127.0.0.1` by default. `Content-Encoding` is not a CORS-safelisted
+  request header, so a web page needs a successful CORS preflight to send it cross-origin,
+  and Xum does not grant preflights from other origins; web pages therefore cannot
+  easily reach the request-body path on a default desktop install. Server deployments
+  that are reachable over a network are exposed. Researchers have demonstrated code
+  execution against an official Node.js build, though not reliably on every attempt.
+  It has not been reproduced against Xum. A failed attempt is likely to crash the
+  Xum process."
+date: "2026-12-29"
+pubdate: "2026-12-29"
+affected_range: "<0.31.1"
+fixed_versions:
+- "0.31.1"
+affected_versions: "All versions before 0.31.1"
+not_impacted: "All versions starting from 0.31.1"
+solution: "Upgrade to version 0.31.1 or above."
+urls:
+- "https://github.com/advisories/GHSA-jc59-wq3q-r794"
+- "https://github.com/coder/xum/security/advisories/GHSA-jc59-wq3q-r794"
+- "https://github.com/coder/xum/issues/7358"
+- "https://github.com/coder/xum/pull/7359"
+- "https://github.com/coder/xum/pull/7374"
+- "https://github.com/coder/xum/pull/7684"
+- "https://github.com/coder/xum/releases/tag/v0.31.1"
+- "https://github.com/coder/xum/releases/tag/v0.32.0"
+- "https://github.com/coder/xum/releases/tag/v0.32.1"
+- "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+uuid: "eccc7097-5e8b-5ac5-90d4-2a68d404e1ee"
+cwe_ids:
+- "CWE-787"
+- "CWE-937"
+- "CWE-1035"

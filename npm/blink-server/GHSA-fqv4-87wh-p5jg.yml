@@ -1,0 +1,53 @@
+---
+identifier: "GHSA-fqv4-87wh-p5jg"
+identifiers:
+- "GHSA-fqv4-87wh-p5jg"
+package_slug: "npm/blink-server"
+title: "blink-server: Agent-authenticated OTLP requests reach the Node.js Brotli decoder
+  (CVE-2026-111497)"
+description: "This advisory covers blink-server's exposure to CVE-2026-111497, an
+  out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code
+  is part of Node.js, not blink-server. blink-server is affected for two reasons:
+  its Docker images bundle a vulnerable Node.js version, and it passes data controlled
+  by agents to that decoder.\n\nAgent-controlled data reaches the decoder on two paths:\n\n-
+  The OTLP ingestion routes `POST /api/otlp/v1/traces` and `POST /api/otlp/v1/logs`
+  decompress protobuf request bodies (`Content-Type: application/x-protobuf`) according
+  to the `Content-Encoding` header. When the header contains `br`, `internal/api/src/routes/otlp/convert.ts`
+  passes the body to `brotliDecompressSync` from `node:zlib`. `/v1/traces` accepts
+  an agent invocation token or deployment token, and `/v1/logs` accepts a deployment
+  token. blink-server injects a non-expiring deployment token into every agent container
+  it starts (`BLINK_DEPLOYMENT_TOKEN`), so any code running inside an agent can reach
+  both routes.\n- blink-server uses Node.js `fetch` to deliver chat messages and proxied
+  webhook requests to agent containers. `fetch` transparently decompresses any response
+  that carries `Content-Encoding: br` through the same decoder, so an agent can return
+  a crafted Brotli stream without presenting a token.\n\nA crafted Brotli stream can
+  corrupt decoder memory and may lead to code execution in the blink-server process.\n\nThe
+  `ghcr.io/coder/blink-server` Docker images bundle their own Node.js runtime. In
+  0.1.5 and earlier, that runtime is affected (0.1.5 ships Node.js 22.23.2).\n\n>
+  **Note:** Exploitation requires the ability to run code inside a Blink agent, for
+  example by deploying a malicious agent, compromising an existing one, or using prompt
+  injection to make an agent run attacker-chosen code. Researchers have demonstrated
+  code execution against an official Node.js build, though not reliably on every attempt.
+  It has not been reproduced against blink-server. A failed attempt is likely to crash
+  the blink-server process."
+date: "2026-12-29"
+pubdate: "2026-12-29"
+affected_range: "<0.1.6"
+fixed_versions:
+- "0.1.6"
+affected_versions: "All versions before 0.1.6"
+not_impacted: "All versions starting from 0.1.6"
+solution: "Upgrade to version 0.1.6 or above."
+urls:
+- "https://github.com/advisories/GHSA-fqv4-87wh-p5jg"
+- "https://github.com/coder/blink/security/advisories/GHSA-fqv4-87wh-p5jg"
+- "https://github.com/coder/blink/pull/314"
+- "https://github.com/coder/blink/commit/37ff31936d5430b15c0eefd03ac66092181ffa92"
+- "https://github.com/coder/blink/releases/tag/blink-server-0.1.6"
+- "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+uuid: "5c51089b-2880-5c28-bce2-0fdfc039db13"
+cwe_ids:
+- "CWE-787"
+- "CWE-937"
+- "CWE-1035"

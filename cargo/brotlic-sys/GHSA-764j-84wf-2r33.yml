@@ -1,0 +1,32 @@
+---
+identifier: "GHSA-764j-84wf-2r33"
+identifiers:
+- "GHSA-764j-84wf-2r33"
+package_slug: "cargo/brotlic-sys"
+title: "brotlic-sys has out-of-bounds write in bundled brotli C decoder"
+description: "`brotlic-sys` bundles and compiles Google's brotli C library. All releases
+  before 0.2.3 bundle a brotli version affected by CVE-2026-111497, an out-of-bounds
+  write in the decoder's block-switch handling. A crafted brotli stream can corrupt
+  memory, potentially leading to a crash or code execution in applications that decompress
+  untrusted data.\n\nOnly decompression is affected: `BrotliDecoder`, `DecompressorReader`,
+  `DecompressorWriter` and `decompress` in `brotlic`, and the raw decoder functions
+  in `brotlic-sys`. Compression is not affected."
+date: "2026-12-29"
+pubdate: "2026-12-29"
+affected_range: "<0.2.3"
+fixed_versions:
+- "0.2.3"
+affected_versions: "All versions before 0.2.3"
+not_impacted: "All versions starting from 0.2.3"
+solution: "Upgrade to version 0.2.3 or above."
+urls:
+- "https://github.com/advisories/GHSA-764j-84wf-2r33"
+- "https://github.com/stefan-zander/brotlic/security/advisories/GHSA-764j-84wf-2r33"
+- "https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b"
+- "https://github.com/google/brotli/releases/tag/v1.2.1"
+- "https://github.com/stefan-zander/brotlic/releases/tag/0.8.3"
+uuid: "bfb4c758-8780-5ebc-9381-e948daac01d3"
+cwe_ids:
+- "CWE-787"
+- "CWE-937"
+- "CWE-1035"

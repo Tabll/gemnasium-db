@@ -1,0 +1,46 @@
+---
+identifier: "GHSA-gcvg-jpfh-4xm8"
+identifiers:
+- "GHSA-gcvg-jpfh-4xm8"
+package_slug: "npm/code-server"
+title: "code-server has unauthenticated remote code execution through the bundled
+  Node.js Brotli decoder (CVE-2026-111497)"
+description: "This advisory covers code-server's exposure to CVE-2026-111497, an out-of-bounds
+  write in the Brotli decoder bundled with Node.js. The vulnerable code is part of
+  Node.js, not code-server. code-server is affected for two reasons: its standalone
+  releases and Docker images bundle a vulnerable Node.js version, and its request
+  handling lets unauthenticated requests reach that decoder.\n\ncode-server registers
+  `express.json()` and `express.urlencoded()` as global middleware in `src/node/routes/index.ts`,
+  and `express.json()` in `src/node/vscodeSocket.ts`. With Express 5 and body-parser
+  2, these parsers decompress request bodies according to the `Content-Encoding` header,
+  including Brotli (`br`). Any unauthenticated request with a JSON or form body and
+  `Content-Encoding: br`, for example a `POST` to `/login`, is passed through the
+  Node.js Brotli decoder before code-server checks whether the user is logged in.
+  A crafted Brotli stream can corrupt decoder memory and may lead to code execution.\n\nStandalone
+  release archives and the `codercom/code-server` Docker images bundle their own Node.js
+  runtime. In 4.141.0 and earlier, that runtime is affected (4.141.0 ships Node.js
+  24.21.0).\n\n> **Note:** Exploitation requires network access to code-server. code-server
+  binds to `127.0.0.1:8080` by default, so instances that are only reachable locally
+  or through an authenticated tunnel are not exposed to remote attackers. Researchers
+  have demonstrated code execution against an official Node.js build, though not reliably
+  on every attempt. It has not been reproduced against code-server."
+date: "2026-12-29"
+pubdate: "2026-12-29"
+affected_range: "<4.141.1"
+fixed_versions:
+- "4.141.1"
+affected_versions: "All versions before 4.141.1"
+not_impacted: "All versions starting from 4.141.1"
+solution: "Upgrade to version 4.141.1 or above."
+urls:
+- "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8"
+- "https://github.com/coder/code-server/security/advisories/GHSA-gcvg-jpfh-4xm8"
+- "https://github.com/coder/code-server/commit/777c493a9b3230a31f6a6cac5fe8ae510ace4fe7"
+- "https://github.com/coder/code-server/releases/tag/v4.141.1"
+- "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+cvss_v3: "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+uuid: "41d37407-50d3-580d-bf7b-f6c32c897d17"
+cwe_ids:
+- "CWE-787"
+- "CWE-937"
+- "CWE-1035"

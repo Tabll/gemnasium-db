@@ -1,6 +1,7 @@
 ---
 identifier: "GHSA-mrv2-3pqr-j5jr"
 identifiers:
+- "CVE-2026-116803"
 - "GHSA-mrv2-3pqr-j5jr"
 package_slug: "npm/dompurify"
 title: "DOMPurify IN_PLACE: hook that removes a parent or sibling leaves the detached
@@ -14,7 +15,7 @@ description: "The 3.4.16 fix for GHSA-p98j-92pf-mc4p only covers a hook that rem
   In IN_PLACE mode their subtree is neutralized inline, so an `<img onload>` that
   was already loading when you built the live tree cannot fire after `sanitize()`
   returns.\" That does not hold when the detached node is not the hook's own node."
-date: "2026-11-19"
+date: "2026-12-29"
 pubdate: "2026-10-22"
 affected_range: "<3.4.17"
 fixed_versions:
@@ -23,11 +24,13 @@ affected_versions: "All versions before 3.4.17"
 not_impacted: "All versions starting from 3.4.17"
 solution: "Upgrade to version 3.4.17 or above."
 urls:
+- "https://nvd.nist.gov/vuln/detail/CVE-2026-116803"
 - "https://github.com/advisories/GHSA-mrv2-3pqr-j5jr"
 - "https://github.com/cure53/DOMPurify/security/advisories/GHSA-mrv2-3pqr-j5jr"
 - "https://github.com/cure53/DOMPurify/pull/1672"
 - "https://github.com/cure53/DOMPurify/commit/a77a3e78b59f72fa4d1c83f22e121ad9cc7d3575"
 - "https://github.com/cure53/DOMPurify/releases/tag/3.4.17"
+- "https://www.vulncheck.com/advisories/dompurify-before-3.4.17-dom-xss-via-in-place-hook-detached-subtrees"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
 cvss_v4: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
 uuid: "8592ca8c-7a45-532d-bb98-df8b79af1d5a"

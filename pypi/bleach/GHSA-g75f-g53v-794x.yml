@@ -11,16 +11,18 @@ description: "Bleach 6.3.0 exposes a documented email-linkification path through
   applying the dot-atom email regex. A non-email payload around 30 KB causes multi-second
   CPU consumption per request/call, creating a direct availability risk for applications
   that enable email linkification on user-submitted text."
-date: "2026-06-16"
+date: "2026-12-29"
 pubdate: "2026-06-16"
-affected_range: "==6.3.0"
+affected_range: ">=6.3.0,<=6.4.0"
 fixed_versions: []
-affected_versions: "Version 6.3.0"
+affected_versions: "All versions starting from 6.3.0 up to 6.4.0"
 not_impacted: ""
 solution: "Unfortunately, there is no solution available yet."
 urls:
 - "https://github.com/advisories/GHSA-g75f-g53v-794x"
 - "https://github.com/mozilla/bleach/security/advisories/GHSA-g75f-g53v-794x"
+- "https://github.com/mozilla/bleach/blob/v6.4.0/CHANGES"
+- "https://github.com/mozilla/bleach/compare/v6.3.0...v6.4.0"
 cvss_v3: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L"
 uuid: "b4dcae72-baa6-4574-a574-5895097580fb"
 cwe_ids:
